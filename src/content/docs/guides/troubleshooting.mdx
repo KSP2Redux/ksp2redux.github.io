@@ -29,6 +29,12 @@ The message says how much space is needed and which drive it is needed on. Free 
 
 An install needs room in more than one place: on the drive with the game, and on the system drive, where the Updater keeps its downloads and temporary files.
 
+### "Insufficient or unknown preparation space"
+
+The full message is "Insufficient or unknown preparation space. Required N bytes plus reserve."
+
+Before it touches the game, the Updater prepares the game files in its own storage folder. That folder is on the system drive (`%LOCALAPPDATA%\Ksp2Redux` on Windows), also when the game itself is on another drive. The number in the message is in bytes, so 26,000,000,000 bytes is about 26 GB. Free that much on the system drive, plus half a gigabyte, and try again.
+
 ### Game Files In Use
 
 Something has a game file open. Close KSP2, and any Unity project that uses the same KSP2 folder, then try again. Nothing was changed.
