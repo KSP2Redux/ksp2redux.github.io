@@ -1,3 +1,4 @@
+import { markdownCopyPath } from './lib/markdownCopy';
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { basePath, getLocale, hasBlog, t } from './i18n';
 
@@ -28,6 +29,8 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 	fixFeedLinks(context.locals.starlightRoute.sidebar as SidebarEntry[]);
 
 	const locale = getLocale(context.url.pathname);
+	const markdown = locale === 'en' ? markdownCopyPath(context.url.pathname) : undefined;
+	if (markdown) context.locals.starlightRoute.head.push({ tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: markdown }, content: '' });
 	const match = basePath(context.url.pathname).match(blogIndexPath);
 	if (!match) return;
 

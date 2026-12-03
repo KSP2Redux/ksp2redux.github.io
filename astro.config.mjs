@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightBlog from 'starlight-blog';
+import { markdownCopies } from './src/integrations/markdownCopies.ts';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import { activeLocaleKeys, blogLocaleKeys, localeLangs, nativeName } from './src/i18n/locales.ts';
@@ -58,6 +59,7 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 	integrations: [
+		markdownCopies({ siteName: 'KSP2 Redux', locales: activeLocales }),
 		starlight({
 			plugins: [starlightBlog({
 				title: activeLocales.length > 0 ? { en: english['blog.title'], ...translationsOf('blog.title') } : english['blog.title'],
