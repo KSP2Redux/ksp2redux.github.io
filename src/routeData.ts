@@ -43,6 +43,14 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 			tag.content = tag.content?.replace(entry.data.title, pageTitle);
 		} else if (tag.tag === 'meta' && tag.attrs?.property === 'og:title') {
 			tag.attrs.content = pageTitle;
+		} else if (tag.tag === 'meta' && tag.attrs?.property === 'og:type') {
+			tag.attrs.content = 'website';
 		}
 	}
+
+	const description = t(locale, 'blog.index.description');
+	head.push(
+		{ tag: 'meta', attrs: { name: 'description', content: description }, content: '' },
+		{ tag: 'meta', attrs: { property: 'og:description', content: description }, content: '' },
+	);
 });

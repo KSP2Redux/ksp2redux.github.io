@@ -28,6 +28,7 @@
 
 	"blog.title": "DEV BLOG",
 	"blog.index.title": "Dev Blog & Release Notes",
+	"blog.index.description": "Release notes for every KSP2 Redux version and snapshot, plus development updates, previews and devlogs from the team.",
 	"blog.index.titlePaged": "{title} – Page {page}",
 	"blog.machineTranslated.notice": "This post was translated automatically. {link}Show original{/link}",
 
