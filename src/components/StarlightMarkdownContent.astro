@@ -1,5 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { getEntry } from 'astro:content';
+import { getLocale, t } from '../i18n';
 
 import Cover from '../../node_modules/starlight-blog/components/Cover.astro';
 import PostTags from '../../node_modules/starlight-blog/components/PostTags.astro';
@@ -17,11 +19,13 @@ let nextLink;
 let prevLink;
 let authors = [];
 let formattedDate = '';
+let changelog;
 
 if (isBlogPost) {
 	({ entry, nextLink, prevLink } = await getBlogEntry(blogConfig, id, locale));
 	authors = getEntryAuthors(blogConfig, entry);
 	formattedDate = Astro.locals.t('starlightBlog.post.date', { date: entry.data.date });
+	changelog = entry.data.release ? (await getEntry('releases', entry.data.release))?.rendered?.html : undefined;
 }
 ---
 
@@ -54,6 +58,14 @@ if (isBlogPost) {
 				}
 			</div>
 			<slot />
+			{
+				changelog && (
+					<section>
+						<h2 id="full-changelog">{t(getLocale(Astro.url.pathname), 'blog.changelog.heading')}</h2>
+						<Fragment set:html={changelog} />
+					</section>
+				)
+			}
 			<div class="post-footer">
 				<PostTags config={blogConfig} entry={entry} {locale} />
 				<PrevNextLinks config={blogConfig} next={nextLink} prev={prevLink} />

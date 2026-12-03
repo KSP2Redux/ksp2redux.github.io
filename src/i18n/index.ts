@@ -4,6 +4,8 @@ import {
 	activeLocaleKeys,
 	blogLocaleKeys,
 	defaultLocale,
+	docIds,
+	hasOwnVersion as hasOwnVersionFor,
 	isEnglishOnlyPath,
 	langOf,
 	localeFromPath,
@@ -39,6 +41,13 @@ export const blogLocales = blogLocaleKeys(Object.keys(posts), locales);
 
 export function hasBlog(locale: Locale): boolean {
 	return (blogLocales as readonly string[]).includes(locale);
+}
+
+const docs = docIds(Object.keys(import.meta.glob('/src/content/docs/**/*.{md,mdx}')));
+
+/** Whether a language has its own text for a page, see `hasOwnVersion` in `locales.ts`. */
+export function hasOwnVersion(locale: Locale, path: string): boolean {
+	return hasOwnVersionFor(locale, path, docs, blogLocales);
 }
 
 /** Adds the locale prefix to a site-relative path, see `localizePath` in `locales.ts`. */

@@ -8,6 +8,8 @@ import { createTranslator, interpolate, placeholdersOf, renderRich } from '../sr
 import {
   activeLocaleKeys,
   blogLocaleKeys,
+  docIds,
+  hasOwnVersion,
   isEnglishOnlyPath,
   langOf,
   localeFromPath,
@@ -120,6 +122,38 @@ test('blog locales are the active locales with a translated post', () => {
   // Inactive locales and folders that are not a blog are ignored.
   assert.deepEqual(blogLocaleKeys(['/src/content/docs/fr/blog/x.mdx', '/src/content/docs/ru/guides/x.mdx'], active), [])
   assert.deepEqual(blogLocaleKeys(['C:\\site\\src\\content\\docs\\ru\\blog\\x.mdx'], active), ['ru'])
+})
+
+test('doc ids follow the file paths of the docs collection', () => {
+  assert.deepEqual(
+    [...docIds(['/src/content/docs/blog/Beta-1.mdx', '/src/content/docs/de/guides/index.mdx', 'C:\\site\\src\\content\\docs\\ja\\guides\\x.md', '/src/content/docs/404.mdx', '/src/i18n/de.json'])],
+    ['blog/beta-1', 'de/guides', 'ja/guides/x', '404']
+  )
+})
+
+test('a language has its own version of a page only where it has its own text', () => {
+  const ids = docIds([
+    '/src/content/docs/blog/beta-1.mdx',
+    '/src/content/docs/de/blog/beta-1.mdx',
+    '/src/content/docs/guides/installation.mdx',
+    '/src/content/docs/de/guides/installation.mdx',
+    '/src/content/docs/guides/new-guide.mdx'
+  ])
+  const blogLocales = ['de']
+  assert.equal(hasOwnVersion('en', '/blog/beta-1/', ids, blogLocales), true)
+  // A post or guide needs a translated file.
+  assert.equal(hasOwnVersion('de', '/blog/beta-1/', ids, blogLocales), true)
+  assert.equal(hasOwnVersion('ja', '/blog/beta-1/', ids, blogLocales), false)
+  assert.equal(hasOwnVersion('de', '/guides/installation/', ids, blogLocales), true)
+  assert.equal(hasOwnVersion('de', '/guides/new-guide/', ids, blogLocales), false)
+  // The blog index and author pages follow the languages that have a blog.
+  assert.equal(hasOwnVersion('de', '/blog/', ids, blogLocales), true)
+  assert.equal(hasOwnVersion('de', '/blog/authors/munix/', ids, blogLocales), true)
+  assert.equal(hasOwnVersion('ja', '/blog/', ids, blogLocales), false)
+  assert.equal(hasOwnVersion('ja', '/blog/2/', ids), false)
+  // Pages translated through the catalogs exist in every active language.
+  assert.equal(hasOwnVersion('ja', '/', ids, blogLocales), true)
+  assert.equal(hasOwnVersion('ja', '/faq/', ids, blogLocales), true)
 })
 
 test('interpolation replaces known placeholders and keeps unknown ones', () => {

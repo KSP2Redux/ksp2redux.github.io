@@ -1,5 +1,6 @@
 ---
 import { alternateLinks, getLocale, isMultilingual, localizePath, locales, ogLocale } from '../i18n';
+import { markdownCopyPath } from '../lib/markdownCopy';
 
 interface Props {
 	title: string;
@@ -15,6 +16,7 @@ const socialImage = new URL(image, Astro.site);
 const locale = getLocale(Astro.url.pathname);
 const alternates = isMultilingual ? alternateLinks(Astro.url.pathname, Astro.site!) : [];
 const defaultAlternate = alternates.find((alternate) => alternate.locale === 'en');
+const markdown = locale === 'en' && !noindex ? markdownCopyPath(Astro.url.pathname) : undefined;
 ---
 
 <meta charset="UTF-8" />
@@ -26,6 +28,7 @@ const defaultAlternate = alternates.find((alternate) => alternate.locale === 'en
 {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
 {defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
 {noindex && <meta name="robots" content="noindex, follow" />}
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/exo2-latin.woff2" crossorigin />

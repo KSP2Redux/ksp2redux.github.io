@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import starlightBlog from 'starlight-blog';
+import { markdownCopies } from './src/integrations/markdownCopies.ts';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
-import { activeLocaleKeys, blogLocaleKeys, localeLangs, nativeName } from './src/i18n/locales.ts';
+import { activeLocaleKeys, blogLocaleKeys, docIds, hasOwnVersion, localeFromPath, localeLangs, nativeName, stripLocale } from './src/i18n/locales.ts';
 
 // A locale is active when its string catalog src/i18n/<key>.json exists. Without any, the site is
 // English only and Starlight stays monolingual.
@@ -16,10 +18,13 @@ const catalogs = Object.fromEntries(activeLocales.map((key) => [key, readCatalog
 
 // Languages with translated blog posts (src/content/docs/<locale key>/blog/*.mdx), same rule as src/i18n/index.ts.
 const docsDir = new URL('./src/content/docs/', import.meta.url);
-const blogLocales = blogLocaleKeys(
-	readdirSync(docsDir, { recursive: true }).map((file) => `docs/${file}`),
-	activeLocales,
-);
+const docFiles = readdirSync(docsDir, { recursive: true }).map((file) => `docs/${file}`);
+const blogLocales = blogLocaleKeys(docFiles, activeLocales);
+const docs = docIds(docFiles);
+
+/** False for the English text that Starlight serves under a language prefix, see `hasOwnVersion`. */
+const hasOwnText = (pathname) =>
+	hasOwnVersion(localeFromPath(pathname, activeLocales), stripLocale(pathname, activeLocales), docs, blogLocales);
 
 /**
  * starlight-blog builds feeds for every language, from the English posts. The language feeds in
@@ -58,6 +63,7 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 	integrations: [
+		markdownCopies({ siteName: 'KSP2 Redux', locales: activeLocales }),
 		starlight({
 			plugins: [starlightBlog({
 				title: activeLocales.length > 0 ? { en: english['blog.title'], ...translationsOf('blog.title') } : english['blog.title'],
@@ -124,6 +130,16 @@ export default defineConfig({
 			expressiveCode: {
 				themes: ['starlight-dark']
 			}
+		}),
+		// Starlight adds this itself when it is missing, with the same language list but no filter.
+		sitemap({
+			filter: (page) => hasOwnText(new URL(page).pathname),
+			...(activeLocales.length > 0 && {
+				i18n: {
+					defaultLocale: 'root',
+					locales: { root: 'en', ...Object.fromEntries(activeLocales.map((key) => [key, localeLangs[key]])) },
+				},
+			}),
 		}),
 		pruneBlogFeeds,
 	],

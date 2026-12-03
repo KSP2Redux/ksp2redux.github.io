@@ -1,7 +1,8 @@
 import { t, type MessageKey } from '../i18n';
+import { fetchLatestStableVersion } from '../lib/reduxRelease';
 
-export const latestVersion = '0.2.8.5';
-export const releaseDate = '2026-06-30';
+/** Read from GitHub when the site is built. The version here is used when GitHub cannot be reached. */
+export const latestVersion = (await fetchLatestStableVersion(process.env.GITHUB_TOKEN)) ?? '0.2.8.5';
 
 export type RoadmapMilestoneStatus = 'current' | 'planned';
 
@@ -27,14 +28,10 @@ export interface RoadmapFeatureGroup {
 	bullets: string[];
 }
 
-export interface RoadmapStats {
-	bugFixCount: number;
-	performanceCount: number;
-}
-
-export const roadmapStats: RoadmapStats = {
-	bugFixCount: 408,
-	performanceCount: 122,
+/** The roadmap counts these from the release notes. These are shown when GitHub cannot be reached during a build. */
+export const roadmapStats = {
+	bugFixCount: 1108,
+	performanceCount: 103,
 };
 
 // The text of every milestone and feature group lives in the string catalog under

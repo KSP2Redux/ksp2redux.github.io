@@ -47,6 +47,7 @@ const items: FaqItem[] = [
 			['answerPlanned', { strong, roadmapLink: linkTo('/roadmap/') }],
 		],
 	},
+	{ id: 'snapshots', paragraphs: [['answer', { guideLink: linkTo('/guides/snapshots/') }]] },
 	{ id: 'modes', paragraphs: [['answer', { guideLink: linkTo('/guides/frontier-and-exploration/') }]] },
 	{
 		id: 'bugs',
@@ -75,6 +76,20 @@ const answers = items.map((item) => ({
 			: renderParagraph(item, suffix, slots),
 	),
 }));
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	inLanguage: lang,
+	mainEntity: answers.map((answer) => ({
+		'@type': 'Question',
+		name: answer.question,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: answer.paragraphs.join('\n').replace(/<br>/g, '\n').replace(/<[^>]+>/g, ''),
+		},
+	})),
+};
 ---
 
 <!DOCTYPE html>
@@ -84,6 +99,7 @@ const answers = items.map((item) => ({
 		title={t(locale, 'faq.meta.title')}
 		description={t(locale, 'faq.meta.description')}
 	/>
+	<script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
 </head>
 <body class="bg-space-black text-white min-h-screen">
 	<Header />
