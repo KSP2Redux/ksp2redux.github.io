@@ -57,6 +57,11 @@ collections:
         widget: text
         hint: One or two plain sentences (under 160 characters) summarizing the post. Shown in Google results and link previews, so no links, images or markdown.
       - { label: Excerpt, name: excerpt, widget: text, required: false }
+      - label: Release tag
+        name: release
+        widget: string
+        required: false
+        hint: For a release announcement, the tag of the game release on GitHub, such as v0.2.9.0.109473. The post then ends with the full changelog of that release, so there is no need to paste it into the body.
       - { label: Tags, name: tags, widget: list, required: false }
       - { label: Featured, name: featured, widget: boolean, required: false, default: false }
       - { label: Draft, name: draft, widget: boolean, required: false, default: false }

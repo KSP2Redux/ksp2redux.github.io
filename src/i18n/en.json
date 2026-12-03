@@ -29,6 +29,7 @@
 	"blog.title": "DEV BLOG",
 	"blog.index.title": "Dev Blog & Release Notes",
 	"blog.index.titlePaged": "{title} – Page {page}",
+	"blog.changelog.heading": "Full changelog",
 	"blog.machineTranslated.notice": "This post was translated automatically. {link}Show original{/link}",
 
 	"footer.description": "A fan-made continuation patch for Kerbal Space Program 2, focused on bug fixing, performance work, UI cleanup, and the larger systems still planned on the roadmap.",
