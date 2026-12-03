@@ -98,6 +98,34 @@ export function blogLocaleKeys(filePaths: Iterable<string>, active: readonly Loc
 }
 
 /**
+ * The page ids of the docs collection, given its file paths: `.../content/docs/de/guides/index.mdx`
+ * gives `de/guides`.
+ */
+export function docIds(filePaths: Iterable<string>): Set<string> {
+	const ids = new Set<string>();
+	for (const filePath of filePaths) {
+		const match = /(?:^|[\\/])docs[\\/](.+)\.mdx?$/.exec(filePath);
+		if (match) ids.add(match[1].replaceAll('\\', '/').replace(/(?:^|\/)index$/, '').toLowerCase());
+	}
+	return ids;
+}
+
+/**
+ * Whether a language has its own text for a page (`path` without locale prefix). Without it,
+ * Starlight still serves the English text under the language prefix, and a search engine sees that
+ * as a copy of the English page labelled as another language.
+ *
+ * A docs page needs a translated file. Any other blog page (index, author) follows `blogLocales`.
+ * The remaining pages are the ones translated through the string catalogs.
+ */
+export function hasOwnVersion(locale: Locale, path: string, ids: ReadonlySet<string>, blogLocales: readonly LocaleKey[] = []): boolean {
+	if (locale === defaultLocale) return true;
+	const id = path.replace(/^\/+|\/+$/g, '').toLowerCase();
+	if (ids.has(id)) return ids.has(`${locale}/${id}`);
+	return !hasPrefix(path, '/blog') || (blogLocales as readonly string[]).includes(locale);
+}
+
+/**
  * Adds the locale prefix to a site-relative path. External links, `mailto:`, bare hashes and
  * English-only pages are returned as they are. The blog is prefixed only for the locales in
  * `blogLocales`; the others keep linking to the English blog.

@@ -17,6 +17,7 @@ export const guideCards = {
 		{ id: 'roadmap', titleKey: 'common.roadmap', icon: 'star', href: '/roadmap/' },
 		{ id: 'frontier', icon: 'rocket', href: '/guides/frontier-and-exploration/' },
 		{ id: 'implemented', icon: 'check-circle', href: '/guides/implemented-features-and-fixes/' },
+		{ id: 'snapshots', icon: 'rocket', href: '/guides/snapshots/' },
 		{ id: 'compatibility', icon: 'puzzle', href: '/guides/mod-compatibility/' },
 		{ id: 'ksp1Parts', icon: 'puzzle', href: '/guides/ksp1-part-mods/' },
 		{ id: 'flags', icon: 'star', href: '/guides/custom-flags/' },
