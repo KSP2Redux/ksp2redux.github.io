@@ -1,7 +1,8 @@
 import { t, type MessageKey } from '../i18n';
+import { fetchLatestStableVersion } from '../lib/reduxRelease';
 
-export const latestVersion = '0.2.8.5';
-export const releaseDate = '2026-06-30';
+/** Read from GitHub when the site is built. The version here is used when GitHub cannot be reached. */
+export const latestVersion = (await fetchLatestStableVersion(process.env.GITHUB_TOKEN)) ?? '0.2.8.5';
 
 export type RoadmapMilestoneStatus = 'current' | 'planned';
 
