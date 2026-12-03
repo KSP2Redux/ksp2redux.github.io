@@ -1,0 +1,113 @@
+---
+title: Snapshot Features
+description: What the KSP2 Redux 0.2.9 snapshots add on top of the stable release, from the new renderer and vessel physics to resource mining, new moons and new parts.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Snapshots are builds of whatever the team has been working on, released most weeks. The current ones are builds of 0.2.9, the next stable release. This page lists what they add on top of the stable release, as of Snapshot 26w47a (November 18, 2026). The [implemented features and fixes](/guides/implemented-features-and-fixes/) page covers the stable release.
+
+<Aside type="caution" title="Snapshots are test builds">
+Snapshots are in heavy development and things will break. Don't play your main saves on them. If you would rather not deal with rough edges, stay on the stable channel.
+</Aside>
+
+## Getting the Snapshots
+
+1. Open the settings tab of the [Redux Updater](/download/)
+2. Set the release channel to **snapshot**
+3. Go back to the home tab and install the newest version
+
+When something breaks, report it from inside the game with **Ctrl+B**, or **Escape** and then **Report Redux Bug**. Snapshots are announced on the [blog](/blog/).
+
+## New Worlds
+
+- **Drast and Beyl**, two new moons of Dres. Beyl is on an eccentric, inclined, retrograde orbit ([26w32a](/blog/redux-snapshots/))
+- Both moons were later rebuilt with higher-resolution terrain, new textures, rock scatter and new discoverables, and Beyl got science regions ([26w40a](/blog/snapshot-26w40a/))
+- A landing barge to discover on Kerbin, with a new Water Landings technology node ([26w33a](/blog/redux-snapshot-26w33a/))
+
+## Resources and Mining
+
+- **Resource scanning, mining and conversion** for vessels, with planetary resource maps and a Resource Gathering window ([26w32a](/blog/redux-snapshots/)). The window was reworked in [26w42a](/blog/snapshot-26w42a/)
+- **Uranium** on Duna and Pol, which can be scanned from orbit, mined with drills and stored in solid resource containers ([26w36c](/blog/redux-snapshot-26w36c/))
+- Resource lists and resource density overlays for celestial bodies in the Tracking Station, shown once a body has been scanned ([26w36a](/blog/redux-snapshot-26w36a/))
+
+This is resource gathering for vessels. Colonies are a later stage of the [roadmap](/roadmap/).
+
+## Flight and Physics
+
+- **New vessel physics**, called analytical physics, with structural stress and failures ([26w32a](/blog/redux-snapshots/)). The Analytical Joints setting in the main menu switches back to the older per-part joints ([26w35a](/blog/redux-snapshot-26w35a/))
+- **Stage Recovery**: fly a detached stage from the point where it separated and merge it back into the mission ([26w33a](/blog/redux-snapshot-26w33a/))
+- **Docking port rotation** ([26w36a](/blog/redux-snapshot-26w36a/)), and struts that can be disconnected from the Parts Manager or with action groups ([26w36b](/blog/redux-snapshot-26w36b/))
+- **Fuel priorities**: tanks drain by stage priority, with an offset per tank, and can be switched on and off from the Parts Manager or with action groups ([26w36c](/blog/redux-snapshot-26w36c/))
+- **Landing prediction through an atmosphere**, called Precise Reentry, drawn on the map with an impact marker and a countdown ([26w40a](/blog/snapshot-26w40a/)). Its settings are now in the Vessel Info window
+- A **Vessel Info window** in flight, with vessel and atmosphere readouts and markers for center of mass, thrust and lift ([26w44a](/blog/snapshot-26w44a/))
+- Personal waypoints on the surface and a first-person camera for Kerbals, on the C key ([26w33a](/blog/redux-snapshot-26w33a/))
+- CommNet connection lines in map view ([26w32a](/blog/redux-snapshots/))
+- A new friction model for wheels ([26w42a](/blog/snapshot-26w42a/))
+- Time warp that slows down by itself near a surface, and fast vessels that crash into terrain instead of passing through it ([26w40a](/blog/snapshot-26w40a/))
+
+## Heat
+
+- Sunlight heats parts depending on their distance from the star, and hot parts cool by radiating heat away ([26w39a](/blog/snapshot-26w39a/))
+- Reentry heating depends on airspeed and on the atmosphere, so reentry at different bodies heats differently ([26w42a](/blog/snapshot-26w42a/))
+
+## Graphics
+
+- **A new renderer.** Redux moved to Unity's Universal Render Pipeline ([26w42a](/blog/snapshot-26w42a/))
+- **Upscaling** with DLSS, FSR 2, FSR 3.1 and FSR 4, where the machine can run them, plus SMAA and Redux's own TAA for anti-aliasing ([26w42a](/blog/snapshot-26w42a/))
+- **HDR output**, set up in the game ([26w42a](/blog/snapshot-26w42a/))
+- Screen-space reflections, eclipses calculated per pixel, ring shadows and terrain shadows at any distance ([26w42a](/blog/snapshot-26w42a/))
+- Direct3D 12 is the main graphics API on Windows, with Direct3D 11 as the fallback ([26w42a](/blog/snapshot-26w42a/)). Vulkan is supported too ([26w44a](/blog/snapshot-26w44a/))
+- Terrain detail that refines where it is visibly needed instead of by distance, with a Terrain Memory setting ([26w40a](/blog/snapshot-26w40a/))
+
+## Visual Effects
+
+- **Volumetric engine plumes and rocket smoke** ([26w42a](/blog/snapshot-26w42a/)). The plume quality setting switches back to the older plumes, and has a cheaper Medium level ([26w43a](/blog/snapshot-26w43a/))
+- **New reentry effects**: a plasma envelope that follows the shape of the vessel ([26w40a](/blog/snapshot-26w40a/))
+- Vapor cones near the speed of sound, wingtip wakes, lingering booster smoke and frost on methalox tanks ([26w39a](/blog/snapshot-26w39a/))
+
+## Parts
+
+- **SM+ parts**: the Kodiak methalox engine, hydrogen tanks, cargo bays, a fairing, nose cones and adapters ([26w33a](/blog/redux-snapshot-26w33a/)), trusses and adapters ([26w35b](/blog/redux-snapshot-26w35b/)), a radioisotope generator ([26w40a](/blog/snapshot-26w40a/)), the Descant deep-space engine ([26w42a](/blog/snapshot-26w42a/)) and the Mk15 "Crushed Can" lander can ([26w44a](/blog/snapshot-26w44a/))
+- An XS launch escape system ([26w35a](/blog/redux-snapshot-26w35a/))
+- The Gale, a monopropellant landing thruster ([26w42a](/blog/snapshot-26w42a/))
+- The FTE-1 Drain Valve and a radial smoke emitter ([26w42c](/blog/snapshot-26w42c/))
+- Hemispherical methalox tanks in six sizes, and new methalox and monopropellant RCS blocks ([26w44a](/blog/snapshot-26w44a/))
+
+## Missions and Tutorials
+
+- New missions: The Drespiracy ([26w36a](/blog/redux-snapshot-26w36a/)), Feeling NERVous and Too Hot To Handle ([26w39a](/blog/snapshot-26w39a/))
+- New tutorials on delta-v and staging ([26w32a](/blog/redux-snapshots/)), on passive stability ([26w32b](/blog/snapshot-26w32b/)), and on probe cores and uncrewed missions ([26w33a](/blog/redux-snapshot-26w33a/))
+
+## Campaigns
+
+- **Campaign features**: each campaign chooses which content and which mod features it plays with, on a new campaign selection screen ([26w42a](/blog/snapshot-26w42a/))
+- Mod settings are kept per campaign ([26w42a](/blog/snapshot-26w42a/))
+
+## Building and Everyday Use
+
+- Autosaves that can be set up ([26w32a](/blog/redux-snapshots/)), also for the VAB ([26w32b](/blog/snapshot-26w32b/))
+- A screenshot key, F1 by default ([26w39a](/blog/snapshot-26w39a/))
+- Cut in the VAB, more ways to group the part picker, and Ctrl+F to search it ([26w42a](/blog/snapshot-26w42a/))
+- A choice of mirror axis, stage painting in the Color Manager, a search field in the settings, a limit on the number of quicksaves, and a Reload Flags button that loads new [custom flags](/guides/custom-flags/) without a restart ([26w44a](/blog/snapshot-26w44a/))
+- More keyboard shortcuts in the VAB and easier navigation in R&D ([26w46a](/blog/snapshot-26w46a/))
+
+## Online Features
+
+All of these are optional.
+
+- Vessels made by the community on the main menu, and missions, translations and main-menu vessels delivered over the air ([26w33a](/blog/redux-snapshot-26w33a/))
+- Anonymous telemetry, with a separate consent choice for each kind ([26w33a](/blog/redux-snapshot-26w33a/))
+- A performance benchmark under Redux > Advanced, with reports you can choose to upload ([26w44a](/blog/snapshot-26w44a/))
+
+See the [privacy policy](/privacy-policy/).
+
+## Modding
+
+- Lua scripting at runtime ([26w32a](/blog/redux-snapshots/)) and prefab patching, visually or from Lua ([26w36a](/blog/redux-snapshot-26w36a/))
+- The game now compiles into a `Ksp2Redux` assembly. The old `Assembly-CSharp` names keep working for older mods ([26w42a](/blog/snapshot-26w42a/))
+- Mods can declare campaign features, and the SDK has a tech tree editor and authoring tools for atmospheres, clouds and oceans ([26w42a](/blog/snapshot-26w42a/))
+- Mod integrations: assemblies that load only when the mod they integrate with is installed ([26w43a](/blog/snapshot-26w43a/))
+- API documentation is installed beside the game assemblies, for help in the IDE ([26w46a](/blog/snapshot-26w46a/))
+
+See the [modding documentation](https://modding.ksp2redux.org) and the [mod compatibility guide](/guides/mod-compatibility/).
