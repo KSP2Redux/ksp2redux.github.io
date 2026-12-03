@@ -63,7 +63,7 @@ function reduxReleasesLoader(): Loader {
 				const data = await parseData({ id, data: { name: release.name ?? id, publishedAt: release.published_at } });
 				const digest = generateDigest({ data, notes });
 				if (store.get(id)?.digest === digest) continue;
-				store.set({ id, data, digest, rendered: { html: changelogHtml((await renderMarkdown(notes)).html) } });
+				store.set({ id, data, digest, body: notes, rendered: { html: changelogHtml((await renderMarkdown(notes)).html) } });
 			}
 			logger.info(`${releases.length} releases read from GitHub.`);
 		},

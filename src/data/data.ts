@@ -27,14 +27,10 @@ export interface RoadmapFeatureGroup {
 	bullets: string[];
 }
 
-export interface RoadmapStats {
-	bugFixCount: number;
-	performanceCount: number;
-}
-
-export const roadmapStats: RoadmapStats = {
-	bugFixCount: 408,
-	performanceCount: 122,
+/** The roadmap counts these from the release notes. These are shown when GitHub cannot be reached during a build. */
+export const roadmapStats = {
+	bugFixCount: 1108,
+	performanceCount: 103,
 };
 
 // The text of every milestone and feature group lives in the string catalog under

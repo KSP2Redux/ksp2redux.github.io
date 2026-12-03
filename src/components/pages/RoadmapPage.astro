@@ -3,6 +3,7 @@ import BaseHead from '../BaseHead.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import ProgressBar from '../ProgressBar.astro';
+import { getCollection } from 'astro:content';
 import '../../styles/global.css';
 
 import {
@@ -12,10 +13,13 @@ import {
 	roadmapStats,
 } from '../../data/data';
 import { getLocale, langOf, localizePath, rich, t } from '../../i18n';
+import { countChanges } from '../../lib/reduxReleases';
 
 const locale = getLocale(Astro.url.pathname);
 const lang = langOf(locale);
 const numberFormat = new Intl.NumberFormat(lang);
+const releases = await getCollection('releases');
+const stats = releases.length > 0 ? countChanges(releases.map((release) => release.body ?? '')) : roadmapStats;
 const linkTo = (href: string) => ({ tag: 'a', attrs: { href: localizePath(href, locale) } }) as const;
 
 const roadmapMilestones = getRoadmapMilestones(locale);
@@ -60,11 +64,11 @@ const currentMilestone = roadmapMilestones[currentMilestoneIndex];
 					</div>
 					<div class="roadmap-fact">
 						<span class="roadmap-fact__label">{t(locale, 'roadmap.facts.bugFixes')}</span>
-						<strong>{numberFormat.format(roadmapStats.bugFixCount)}</strong>
+						<strong>{numberFormat.format(stats.bugFixCount)}</strong>
 					</div>
 					<div class="roadmap-fact">
 						<span class="roadmap-fact__label">{t(locale, 'roadmap.facts.performance')}</span>
-						<strong>{numberFormat.format(roadmapStats.performanceCount)}</strong>
+						<strong>{numberFormat.format(stats.performanceCount)}</strong>
 					</div>
 				</div>
 			</div>
