@@ -15,7 +15,7 @@ interface Options {
 const unescapeHtml = (text: string) =>
 	text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-function converter(site: string) {
+export function converter(site: string) {
 	const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-', emDelimiter: '*' });
 	const hasClass = (node: any, name: string) => typeof node.getAttribute === 'function' && (node.getAttribute('class') ?? '').split(/\s+/).includes(name);
 	const absolute = (href: string) => (href.startsWith('/') && !href.startsWith('//') ? `${site}${href}` : href);
@@ -24,8 +24,10 @@ function converter(site: string) {
 	// Controls, icons and Starlight's page furniture carry no text of the page itself.
 	turndown.remove(['script', 'style', 'svg', 'button', 'footer', 'nav', 'figcaption', 'link']);
 	// A rule and not `remove`, which loses to the built-in rules for paragraphs and links.
+	// Code blocks sit in a <figure class="not-content"> and must stay.
 	turndown.addRule('furniture', {
-		filter: (node: any) => ['sl-anchor-link', 'sr-only', 'not-content', 'starlight-aside__title', 'copy', 'post-footer'].some((name) => hasClass(node, name)),
+		filter: (node: any) =>
+			node.nodeName !== 'FIGURE' && ['sl-anchor-link', 'sr-only', 'not-content', 'starlight-aside__title', 'copy', 'post-footer'].some((name) => hasClass(node, name)),
 		replacement: () => '',
 	});
 
