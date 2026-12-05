@@ -1,175 +1,125 @@
 ---
 title: "故障排除"
-description: "获取常见问题的帮助，以及如何有效报告错误。"
+description: "KSP2 Redux启动器和游戏常见问题的解决方法、启动器错误提示的含义，以及如何携带正确的日志报告BUG。"
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-This page covers the problems people run into most often when installing and
-starting Redux, and what to send when you ask for help. For the installation
-steps themselves, see the [installation guide](/guides/installation/).
+本页介绍在安装和启动Redux时最常遇到的问题，以及求助时需要提供哪些信息。安装步骤本身请参阅[安装指南](/guides/installation/)。
 
-## Before Anything Else
+## 首先
 
-- Use the newest [Redux Updater](/download/). It checks for a new version of
-  itself when it starts
-- Install the newest Redux version in the Updater
-- Check which release channel you are on in the Updater settings. The
-  **snapshot** channel has test builds that can break at any time. If you want
-  the tested release, switch to **stable**
+- 请使用最新的[Redux启动器](/download/)。它启动时会检查自身是否有新版本
+- 在启动器中安装最新的Redux版本
+- 在启动器设置中查看你所在的发布渠道。**snapshot（快照）**渠道包含随时可能出问题的测试构建。如果你需要经过测试的发布版本，请切换到**stable（稳定版）**
 
-## Problems in the Updater
+## 启动器中的问题
 
-### KSP2 Install Not Found
+### 未找到KSP2主程序
 
-The Updater looks for KSP2 by itself. If it finds none, it offers to download
-the game with your Steam account. If you already have the game, add its folder
-in the settings tab instead.
+启动器会自行查找KSP2。如果找不到，它会提供用你的Steam账户下载游戏的选项。如果你已经安装了游戏，请在设置标签页中添加其文件夹。
 
-### Couldn't Detect Game Version
+### 无法检测游戏版本
 
-The Updater could not read which version of KSP2 is installed. Verify the game
-files through Steam or Epic, or reinstall the game, then try again.
+启动器无法读取已安装的KSP2版本。请通过Steam或Epic验证游戏文件，或重新安装游戏，然后重试。
 
-### Not Enough Disk Space
+### 磁盘空间不足
 
-The message says how much space is needed and which drive it is needed on. Free
-up space on that drive and try again. Nothing was changed, so the game is as it
-was.
+提示信息会说明需要多少空间以及需要在哪个磁盘上腾出空间。请在该磁盘上腾出空间后重试。由于没有做出任何更改，游戏仍保持原样。
 
-An install needs room in more than one place: on the drive with the game, and on
-the system drive, where the Updater keeps its downloads and temporary files.
+一次安装需要在不止一处留出空间：游戏所在的磁盘，以及系统磁盘（启动器会在那里存放下载内容和临时文件）。
 
-### "Insufficient or unknown preparation space"
+### “准备空间不足或无法确定”
 
-The full message is "Insufficient or unknown preparation space. Required N bytes
-plus reserve."
+完整提示信息为“准备所需空间不足或无法确定。需要N bytes另加预留空间。”
 
-Before it touches the game, the Updater prepares the game files in its own
-storage folder. That folder is on the system drive (`%LOCALAPPDATA%\Ksp2Redux`
-on Windows), also when the game itself is on another drive. The number in the
-message is in bytes, so 26,000,000,000 bytes is about 26 GB. Free that much on
-the system drive, plus half a gigabyte, and try again.
+在改动游戏之前，启动器会先在自己的存储文件夹中准备好游戏文件。该文件夹位于系统盘（Windows上为`%LOCALAPPDATA%\Ksp2Redux`），即使游戏本体在另一块磁盘上也是如此。提示信息中的数字单位是字节，因此260,0000,0000字节约为26GB。请在系统盘上腾出这么多空间，再多留半GB，然后重试。
 
-### Game Files In Use
+### 游戏文件正在使用中
 
-Something has a game file open. Close KSP2, and any Unity project that uses the
-same KSP2 folder, then try again. Nothing was changed.
+有程序正打开着某个游戏文件。请关闭KSP2，以及任何使用同一KSP2文件夹的Unity项目，然后重试。未做出任何更改。
 
-### Download Failed
+### 下载失败
 
-The Updater can download from two sources. When one fails it asks whether to
-retry with the other. Say yes. Files that were already downloaded and verified
-are reused.
+启动器可以从两个来源下载。当其中一个失败时，它会询问是否改用另一个重试。请选择是。已经下载并通过校验的文件会被继续使用。
 
-### "Does not match expected hash" or "Cannot apply patch"
+### “与预期哈希值不符”或“无法应用补丁”
 
-The game files are not the ones the patch was made for. Verify the game files
-through Steam or Epic, check that the Updater points at the right copy of the
-game, and install again.
+游戏文件并不是该补丁所针对的那些文件。请通过Steam或Epic验证游戏文件，确认启动器指向的是正确的游戏副本，然后重新安装。
 
-### The Install Failed Halfway
+### 安装中途失败
 
-A failed install is rolled back by itself to the state before it started. If the
-log says that Redux may be in an invalid state, use **Uninstall Redux** in the
-settings tab, which puts the game back to stock KSP2, and install again.
+失败的安装会自动回滚到开始前的状态。如果日志显示Redux可能处于无效状态，请使用设置标签页中的**卸载Redux**，它会把游戏恢复成原版KSP2，然后重新安装。
 
-On Windows, the **Repair to selected version** button puts the files of the
-selected version back in place.
+在Windows上，**修复至所选版本**按钮会把所选版本的文件放回原位。
 
-### The Updater Won't Close
+### 启动器无法关闭
 
-While an install or update is running, the Updater asks you to wait, because
-closing would leave the game half updated. Cancel the install on the home tab,
-or wait for it to finish.
+在安装或更新进行期间，启动器会要求你等待，因为此时关闭会让游戏停留在更新到一半的状态。请在主页标签页取消安装，或等待其完成。
 
-### Getting Your Saves Back
+### 找回你的存档
 
-The Updater backs up your saves and crafts before every install, update and
-uninstall, and keeps the five newest backups. You can restore one from the
-settings tab.
+启动器会在每次安装、更新和卸载之前备份你的存档和飞行器，并保留最新的五份备份。你可以在设置标签页中恢复其中一份。
 
-## The Game Won't Start
+## 游戏未能启动
 
-### "Couldn't start the game"
+### “无法启动游戏”
 
-The game was moved or removed, or antivirus software blocked it. Check that the
-folder in the Updater settings is where the game is, and that your antivirus has
-not quarantined files in it.
+游戏被移动或删除了，或者被杀毒软件拦截了。请检查启动器设置中的文件夹是否就是游戏所在的位置，并确认杀毒软件没有隔离其中的文件。
 
-### It Crashes or Shows a Black Screen at Startup
+### 启动时崩溃或黑屏
 
-- Remove your mods and try again. Mods made for stock KSP2 need an update to
-  work with Redux, see [mod compatibility](/guides/mod-compatibility/)
-- Turn on **Disable gfx jobs** in the Updater settings. It is a workaround for
-  crashes on some hardware
-- Try starting in a window, which some players report helps: put `-popupwindow`
-  in **Launch arguments** in the Updater settings. Launch arguments are ignored
-  when **Launch via Steam** is on, so set them in Steam in that case
+- 移除你的模组后重试。为原版KSP2制作的模组需要更新才能在Redux上使用，参见[模组兼容性](/guides/mod-compatibility/)
+- 在启动器设置中打开**禁用图形任务**。这是部分硬件上出现崩溃的变通方案
+- 尝试以窗口模式启动，一些玩家反馈这有帮助：在启动器设置的**启动参数**中加入`-popupwindow`。开启**通过Steam启动**时启动参数会被忽略，因此这种情况下请直接在Steam中设置
 
-### On Linux
+### 在Linux上
 
-The Updater can only start the game through Steam on Linux, so turn on **Launch
-via Steam** in the settings. The [Linux guide](/guides/linux-support/) has the
-Proton versions and launch options that people report working.
+启动器在Linux上只能通过Steam启动游戏，因此请在设置中开启**通过Steam启动**。[Linux指南](/guides/linux-support/)中列出了玩家反馈可用的Proton版本和启动选项。
 
-### On macOS
+### 在macOS上
 
-- If macOS refuses to open the Updater, follow the steps in the [installation
-  guide](/guides/installation/)
-- If the Updater asks for Rosetta, run `softwareupdate --install-rosetta
-  --agree-to-license` in Terminal
-- If the Updater opens but the game does not start, run this once in Terminal
-  and try again:
+- 如果macOS拒绝打开启动器，请按照[安装指南](/guides/installation/)中的步骤操作
+- 如果启动器提示需要Rosetta，请在终端中运行`softwareupdate --install-rosetta --agree-to-license`
+- 如果启动器能打开但游戏未能启动，请在终端中运行一次以下命令后重试：
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/KSP2 Redux.app"
 ```
 
-## Problems in a Snapshot
+## 快照中的问题
 
-<Aside type="note" title="Snapshots only">
-These settings are in the 0.2.9 snapshots, not in the stable release. See
-[Snapshot Features](/guides/snapshots/).
+<Aside type="note" title="仅限快照">
+这些设置位于0.2.9快照中，不在稳定版里。参见[快照功能](/guides/snapshots/)。
 </Aside>
 
-Snapshots replace large parts of the game, and each new system has a setting
-that goes back to the old one or lowers its cost. If something broke after
-switching to a snapshot, these are worth trying before you report it:
+快照替换了游戏的大部分内容，而每个新系统都有一个设置，可以切回旧版本或降低其开销。如果切换到快照后出了问题，在报告之前不妨先试试这些：
 
-- **Vessels bend, shake or fall apart in new ways**: the Analytical Joints
-  setting in the main menu switches from the new vessel physics back to the
-  older per-part joints
-- **Low frame rate with engines running**: the plume quality setting has a
-  Medium level, and can switch from the volumetric plumes to the older ones
-- **Terrain problems or high memory use**: try another level of the Terrain
-  Memory graphics setting
-- **Smearing or image corruption**: try another Upscaling or anti-aliasing
-  setting
+- **航天器以新的方式弯曲、抖动或散架**：主菜单中的解析式关节设置能从新的载具物理切换回旧的逐部件关节
+- **引擎运转时帧率低**：尾焰品质设置中有中等档，还能从体积尾焰切换回旧版尾焰
+- **地形问题或内存占用高**：试试图形设置中地形缓存的其他档位
+- **画面拖影或图像损坏**：换一种超分辨率或抗锯齿设置试试
 
-## Reporting a Bug
+## 报告BUG
 
-Report bugs in the game from inside the game: press **Ctrl+B**, or **Escape**
-and then **Report Redux Bug**. The report attaches screenshots, logs and save
-files by itself, which is what the team needs to reproduce the problem.
+请在游戏内报告BUG：按**Ctrl+B**，或按**Esc键**后选择**报告Redux
+BUG**。报告会自动附带截图、日志和存档文件，这正是团队复现问题所需的内容。
 
-For problems with the Updater, the settings tab has what you need:
+如果是启动器本身的问题，设置标签页里就有你需要的内容：
 
-- **Copy Diagnostic Info** copies a summary of your setup to the clipboard
-- **Open Logs Folder** opens the folder with the Updater's log files
-- **Verbose logging** makes the log more detailed. Turn it on, repeat the
-  problem, then send the log
+- **复制诊断信息**会将你的环境摘要复制到剪贴板
+- **打开日志文件夹**会打开存放启动器日志文件的文件夹
+- **详细日志**会让日志更详尽。请打开它，复现问题，然后发送日志
 
-The log files are named `launcher-<date>-<time>.log` and are kept here:
+日志文件命名为`launcher-<date>-<time>.log`，保存在以下位置：
 
-| System  | Folder                                         |
+| 系统      | 文件夹                                            |
 | ------- | ---------------------------------------------- |
 | Windows | `%LOCALAPPDATA%\Ksp2Redux\logs`                |
 | macOS   | `~/Library/Application Support/Ksp2Redux/logs` |
 | Linux   | `~/.local/share/Ksp2Redux/logs`                |
 
-If you use the [command-line installer](/download/#command-line), these commands
-help:
+如果你使用[命令行安装程序](/download/#command-line)，以下命令会有帮助：
 
 ```sh
 redux-launcher-cli doctor          # the paths, installs and feeds it can see
@@ -178,8 +128,7 @@ redux-launcher-cli kill            # stop a KSP2 that has hung
 redux-launcher-cli cache clear     # delete cached manifests and downloads
 ```
 
-## Where to Ask
+## 在哪里提问
 
-- The [KSP2 Redux Discord](https://discord.gg/ksp2redux) is where most support
-  happens
-- The [FAQ](/faq/) answers the usual first questions
+- [KSP2 Redux Discord](https://discord.gg/ksp2redux)是大部分支持工作的所在地
+- [常见问题](/faq/)解答了最常见的入门疑问
