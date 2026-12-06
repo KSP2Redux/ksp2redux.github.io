@@ -9,8 +9,7 @@ Reduxは現在、まだベータ版です。Redux導入前のKSP2（バニラ版
 
 各アップデートの完全なリリースノートについては、[開発者ブログ](/blog/)および[GitHubリリース](https://github.com/KSP2Redux/Redux/releases)をご覧ください。
 
-This reflects the current public state as of **v0.2.8.5**. For what the
-snapshots add on top of it, see [Snapshot Features](/guides/snapshots/).
+これは、**v0.2.8.5**時点での公開状態を反映したものです。スナップショットで追加される要素については、[スナップショット機能](/guides/snapshots/)を参照してください。
 
 ## 概要
 
@@ -27,100 +26,87 @@ snapshots add on top of it, see [Snapshot Features](/guides/snapshots/).
 
 ### パーツと技術ツリー
 
-- TCS-400XやTCS-200Fラジエーターをはじめとする、新たな熱制御パーツを追加。
-- SM+のエンジン、燃料タンク、アダプター、デカップラー、セパレーター、ブースター、耐熱シールド、円錐形のクルーポッド、およびプローブコアを追加。
-- 微小型の固体ロケットブースター、カメラパーツ、プロシージャルなボディフラップ、そしてステッカーデカールパーツを追加。
+- TCS-400XやTCS-200Fラジエーターをはじめとする、新たな熱制御パーツを追加しました。
+- SM+のエンジン、燃料タンク、アダプター、デカップラー、セパレーター、ブースター、耐熱シールド、円錐形のクルーポッド、およびプローブコアを追加しました。
+- 微小型の固体ロケットブースター、カメラパーツ、プロシージャルなボディフラップ、そしてステッカーデカールパーツを追加しました。
 - Reduxのパーツを含めるために技術ツリーを拡張。
-- フェアリングに、オプションのインターステージサポートを追加。
-- MOD開発者がパーツアイコン、ドラッグキューブ、再突入メッシュ、エンジンプルーム、フェアリングシュラウドを生成するのに役立つSDKツールを追加。
-- パーツシェーダー、オーディオ設定、インタラクションプリセット、ハシゴ、エアロックに関するSDKヘルパーを追加。
+- フェアリングに、オプションのインターステージサポートを追加しました。
+- MOD開発者がパーツアイコン、ドラッグキューブ、再突入メッシュ、エンジンプルーム、フェアリングシュラウドを生成するのに役立つSDKツールを追加しました。
+- パーツシェーダー、オーディオ設定、インタラクションプリセット、ハシゴ、エアロックに関するSDKヘルパーを追加しました。
 
 ### フライトおよびマップビュー
 
 - 立てられた旗は、マップビュー上でそれぞれの旗の色で表示されるようになりました。
 - マップビューから旗を削除することができ、キャンペーンの旗が変更された場合でも、すでに立てた旗は元のデザインのまま維持されます。
-- 飛行中にカメラの視野角を調整できる機能を追加。
-- ダブルクリックによるパーツフォーカス機能と、フライトカメラの状態をリセットするキーバインドを追加。
-- KSP1スタイルの天体・軌道カメラの挙動を追加。
-- 一時停止中にマニューバノードを作成・編集できる機能を追加。
-- マニューバノードギズモに対して、マウスホイールによる精密な入力操作を追加。
-- Improved maneuver node popups and burn patch colors in map view.
-- Added notifications when precision input mode changes or trim is
-  applied/reset.
-- Added clearer feedback for time warp limits and warping to a point.
-- Added physics warp initiation in space with the Alt key.
-- Added 10,000,000x time warp.
-- Improved time warp limits so safe orbits are less constrained.
-- Improved physics warp status text and color feedback.
-- Added vessel categories and icons for clearer map and tracking station
-  identity.
-- Added aerodynamic stress behavior for deployed parts.
-- Improved SAS stability, including several edge-case bug fixes and improved
-  high dynamic pressure behavior.
-- Added flight input smoothing for normal and precision mode.
-- Improved vessel naming after decoupling, undocking, and docking.
+- 飛行中にカメラの視野角を調整できる機能を追加しました。
+- ダブルクリックによるパーツフォーカス機能と、フライトカメラの状態をリセットするキーバインドを追加しました。
+- KSP1スタイルの天体・軌道カメラの挙動を追加しました。
+- 一時停止中にマニューバノードを作成・編集できる機能を追加しました。
+- マニューバノードギズモに対して、マウスホイールによる精密な入力操作を追加しました。
+- マップビューにおけるマニューバノードのポップアップ表示と、燃焼経路の色を改善しました。
+- 精密入力モードの切り替え時、およびトリムの適用・リセット時に通知を追加しました。
+- タイムワープの制限や、特定の地点へのワープに関するフィードバックをより分かりやすくしました。
+- 宇宙空間において、Altキーで物理ワープを開始できるようにしました。
+- 1,000万倍のタイムワープを追加しました。
+- タイムワープの制限を改善し、安全な軌道における制約を緩和しました。
+- 物理ワープのステータス表示テキストと色によるフィードバックを改善しました。
+- マップやトラッキングステーションでの識別をより明確にするため、機体のカテゴリとアイコンを追加しました。
+- 展開されたパーツに対する空力応力の挙動を追加しました。
+- いくつかの特殊な状況下で発生するバグの修正や、高い動圧がかかる環境下での挙動の改善を行い、SASの安定性が向上しました。
+- ノーマルおよび精密制御モードにおいて、飛行入力の平滑化を追加しました。
+- 分離、ドッキング解除、およびドッキング後の機体名称の扱いを改善しました。
 
 ### EVA
 
-- Added toggleable Kerbal helmet lights.
-- Added helmet toggling on oxygen worlds and inside command pods.
-- Added EVA parachutes, including gliding, agency colors, and external seat
-  support.
-- Allowed EVA Kerbals to take stored science reports out of command pods and
-  probes.
-- Disabled the EVA exit obstruction check to reduce blocked exits in common
-  cases.
+- カーバルのヘルメットに、オンオフ切り替えの可能なライトを追加しました。
+- 酸素のある惑星上やコマンドポッド内において、ヘルメットの着脱を切り替えられるようにしました。
+- 滑空機能、宇宙機関カラー、EVAシートへの対応を含むカーバルEVA用パラシュートを追加しました。
+- EVA中のカーバルが、コマンドポッドや探査機に保存されたサイエンスレポートを取り出せるようにしました。
+- 一般的な状況においてEVAハッチが塞がれる事態を減らすため、EVA時の障害物チェックを無効化しました。
 
-### Science, Tutorials, and Missions
+### サイエンス、チュートリアル、ミッション
 
-- Added a feature for locking tech tree nodes behind missions and science
-  experiments.
-- Added new mission granters and Mission Control logos.
-- Added tier 1, 2, and 3 gateway missions.
-- Added the "I., P.A.I.G.E" mission series.
-- Added additional missions beyond the original stock mission set.
-- Added stored research reports to the flight report window.
-- Added a lower minimum science rewards difficulty option.
-- Improved mission objective reveal behavior for mission authors.
-- Fixed several mission unlocks, objective checks, rewards, and completion
-  rules.
+- 技術ツリーのノードを、ミッションや科学実験の完了を条件としてロックする機能を追加しました。
+- 新たなミッション提供者とミッションコントロールのロゴを追加しました。
+- レベル1、2、および3のゲートウェイミッションを追加しました。
+- ミッションシリーズ「アイ、P.A.I.G.E」を追加しました。
+- バニラゲームに用意されていたミッション群に加え、さらなるミッションを追加しました。
+- フライトレポート画面に、保存済みの調査レポートを追加しました。
+- サイエンス報酬の難易度について、より低い最小値を設定できるオプションを追加しました。
+- ミッション作成者向けに、ミッション目標の表示挙動を改善しました。
+- ミッションのアンロック、目標の判定、報酬、および完了条件に関するいくつかの問題を修正しました。
 
-### UI and Quality of Life
+### UIとクオリティオブライフ
 
-- Added an in-game bug reporter in the Escape menu and on Ctrl+B. Reports can
-  include logs, version information, screenshots, saves, and other attachments.
-- Added Redux Credits to the main menu.
-- Added a Mods menu update notification when a new Redux version is available.
-- Added a Statistics window in the main menu and Escape menu, which tracks
-  various player stats and gameplay milestones.
-- Added custom flags from mod folders.
-- Added campaign flag changing in the Settings menu.
-- Added an improved VAB part picker search with tag support.
-- Added a warning icon near the Engineer Report.
-- Added a new Color Manager with preset persistence, tooltips, and better state
-  handling.
-- Added Enhanced Orbital Info.
-- Added resource display in the Part Action Manager.
-- Added a radiator action group button.
-- Added advanced part actions such as "Remove from symmetry".
-- Added an "Add to Staging" toggle for docking ports.
-- Added science-part deployment previews in the VAB.
-- Added a Mission Tracker button to the VAB app bar.
-- Added mouse-wheel scrolling in the R&D Center.
-- Cleaned up styling for Redux and SpaceWarp UI, including the mods menu,
-  loading screen, flag sites, scrollbars, and windows.
-- Improved UI behavior on ultrawide, 3:2, and other non-16:9 displays.
-- Improved localization coverage and font handling, especially for Chinese,
-  Japanese, and Korean text.
-- Unified fonts between stock and modded UI.
-- Added a setting to disable the photosensitivity warning.
+- ゲーム内にバグレポーターを追加しました（エスケープメニューから、またはCtrl+Bキーで利用可能）。レポートには、ログ、バージョン情報、スクリーンショット、セーブデータ、その他のファイルを添付できます。
+- メインメニューにReduxクレジットを追加しました。
+- Reduxの新しいバージョンが利用可能になった際、MODSメニューに更新通知が表示されるようにしました。
+- メインメニューおよびエスケープメニューに統計ウィンドウを追加しました。このウィンドウでは、プレイヤーの各種統計やゲームプレイのマイルストーンとなる記録を確認できます。
+- MODフォルダからカスタムフラッグを追加できるようにしました。
+- 設定メニューに、キャンペーンフラッグを変更する機能を追加しました。
+- VABのパーツ選択メニューにおける検索機能を改善し、タグ検索に対応させました。
+- エンジニアレポートの近くに警告アイコンを追加しました。
+- プリセットの永続化、ツールチップ、状態管理の改善に対応した新しいカラーマネージャーを追加しました。
+- 軌道情報を拡充しました。
+- パーツアクションマネジャーに資源表示を追加しました。
+- ラジエーター用のアクショングループボタンを追加しました。
+- 「対称性から除く」などの高度なパーツアクションを追加しました。
+- ドッキングポートに「ステージに追加」切り替えを追加しました。
+- VABにおいて、サイエンスパーツの展開プレビューを追加しました。
+- VABのアプリバーに「ミッショントラッカー」ボタンを追加しました。
+- 研究開発センターにマウスホイールによるスクロール機能を追加しました。
+- ReduxおよびSpaceWarpのUI（MODSメニュー、ロード画面、旗設置地点、スクロールバー、ウィンドウなど）のスタイルを整理・調整しました。
+- ウルトラワイド、3:2、その他16:9以外のディスプレイにおけるUIの挙動を改善しました。
+- ローカライゼーションの対応範囲およびフォントの取り扱いを改善しました。特に中国語、日本語、韓国語のテキストにおいて強化されています。
+- バニラゲームUIとMOD導入後のUIでフォントを統一しました。
+- 光過敏に関する警告を無効にする設定を追加しました。
 
-### Graphics, FX, and Audio
+### グラフィックス、エフェクト、オーディオ
 
-- Added sunset and sunrise color shifts to sun flares.
-- Added different reentry effect colors per planet.
-- Added cloud layers and improved stock cloud shapes.
-- Added a sunflare graphics toggle.
+- 太陽フレアに、日の出・日の入り時の色変化を追加しました。
+- 惑星ごとに異なる大気圏突入エフェクトの色を追加しました。
+- 雲の層を追加し、バニラゲームの雲の形状を改善しました。
+- 太陽フレアのグラフィックスを切り替えるオプションを追加しました。
 - Added supersampling for flight and the VAB to improve visual quality at a
   performance cost.
 - Restored countdown audio and improved countdown behavior after loading from
