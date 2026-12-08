@@ -2,17 +2,17 @@
 layout: ../layouts/LegalLayout.astro
 title: Privacy Policy for KSP2 Redux
 description: What information Redux processes, how it is used, and what choices users have when using optional online features.
-updated: April 24, 2026
+updated: December 3, 2026
 ---
 
 # Privacy Policy for KSP2 Redux
 
 **Effective date:** April 24, 2026  
-**Last updated:** April 24, 2026
+**Last updated:** December 3, 2026
 
 KSP2 Redux ("Redux", "we", "us", or "our") is a community-created modification for Kerbal Space Program 2.
 
-This Privacy Policy explains what information Redux processes, how it is used, and what choices users have when using optional online features such as Discord Rich Presence, bug reporting, and analytics.
+This Privacy Policy explains what information Redux processes, how it is used, and what choices users have when using optional online features such as Discord Rich Presence, bug reporting, analytics, and performance benchmark reports.
 
 ## 1. Scope
 
@@ -73,13 +73,27 @@ This may include:
 
 The UUID is used to estimate unique installations or players over time. It is not intended to directly identify your real-world identity, but it may still be considered personal data under some privacy laws because it can distinguish one installation from another.
 
-### D. Local Storage
+### D. Performance Benchmark Reports
+
+Redux includes an optional performance benchmark. Running the benchmark sends nothing by itself: the report is saved as a file on your device. Redux asks before uploading a report, and uploads it only if you agree.
+
+An uploaded report may include:
+- frame times and other timing measurements taken during the run
+- processor and memory use of the game during the run
+- which benchmark scenes were run, and for how long
+- information about your system that is needed to compare results, such as the processor, graphics card, amount of memory, operating system, graphics settings, and the Redux and game versions
+- if an error occurred during the run, the benchmark step it occurred in and the type of error
+
+Reports are built to leave out campaign names, file paths, error messages and stack traces.
+
+### E. Local Storage
 
 Redux may store settings and feature preferences locally on your device, including settings related to:
 - Rich Presence
 - bug reporting UI state
 - analytics preferences
 - the random installation UUID used for telemetry, if analytics are enabled
+- benchmark reports you have saved
 
 ## 4. How We Use Information
 
@@ -90,13 +104,14 @@ We use information only for the following purposes:
 - to receive and process bug reports
 - to reproduce, investigate, and fix bugs
 - to measure aggregate usage and estimate unique installations
+- to compare performance across different hardware and find performance problems
 - to improve performance, stability, and feature prioritization
 - to operate, secure, and maintain Redux-related services
 
 ## 5. Legal Bases
 
 Where applicable privacy laws require a legal basis, we generally rely on:
-- **consent**, for optional features you enable, such as Rich Presence, bug reporting, or analytics
+- **consent**, for optional features you enable, such as Rich Presence, bug reporting, analytics, or uploading a benchmark report
 - **legitimate interests**, for maintaining, securing, and improving Redux and related services
 
 ## 6. Sharing of Information
@@ -105,14 +120,14 @@ We do not sell personal information.
 
 We may share data only as needed with:
 - **Discord**, if Rich Presence is enabled
-- **our hosting or infrastructure providers**, to operate telemetry or bug reporting services
+- **our hosting or infrastructure providers**, to operate telemetry, bug reporting, or benchmark report services
 - **issue tracking or project management platforms**, if bug reports are turned into issues or tickets
 - **service providers** that help us run Redux-related infrastructure
 - **legal authorities**, if required by law
 
 ## 7. Server Logs and Network Metadata
 
-When Redux sends telemetry or bug reports to our servers, our hosting providers may process standard technical metadata such as:
+When Redux sends telemetry, bug reports, or benchmark reports to our servers, our hosting providers may process standard technical metadata such as:
 - IP address
 - request time
 - request path
@@ -128,6 +143,7 @@ We retain data only as long as reasonably necessary for the purposes described a
 Typical retention may include:
 - bug reports and attachments: until the issue is resolved, no longer relevant, or deleted upon request where appropriate
 - telemetry data: only as long as needed for aggregate analytics, stability review, and trend analysis
+- benchmark reports: only as long as needed for performance analysis and comparison
 - local settings and UUIDs: until you delete them, reset the mod's local data, or uninstall Redux
 
 ## 9. Your Choices
@@ -137,6 +153,7 @@ You may be able to:
 - choose not to submit bug reports
 - choose not to attach screenshots, logs, or save files
 - disable analytics or telemetry, if provided as a setting
+- choose not to run the benchmark, or not to upload its report
 - uninstall Redux at any time
 
 If you contact us, you may also request deletion of information you submitted to us, subject to technical and legal limitations.
