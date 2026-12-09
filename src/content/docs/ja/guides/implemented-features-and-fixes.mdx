@@ -107,55 +107,44 @@ Reduxは現在、まだベータ版です。Redux導入前のKSP2（バニラ版
 - 惑星ごとに異なる大気圏突入エフェクトの色を追加しました。
 - 雲の層を追加し、バニラゲームの雲の形状を改善しました。
 - 太陽フレアのグラフィックスを切り替えるオプションを追加しました。
-- Added supersampling for flight and the VAB to improve visual quality at a
-  performance cost.
-- Restored countdown audio and improved countdown behavior after loading from
-  saves.
+- 飛行時およびVABにおいて、パフォーマンスを少し犠牲にしつつ画質を向上させるスーパーサンプリングを追加しました。
+- カウントダウンの音声を復元し、セーブデータから読み込んだ際のカウントダウンの挙動を改善しました。
 
-### Installer, Tools, and Infrastructure
+### インストーラー、ツール、インフラストラクチャー
 
-- Added the Redux Updater app for installing, updating, downgrading,
-  uninstalling, and launching Redux.
-- Added Discord Rich Presence support.
-- Added integrated Debug Tools for multiple systems through Alt+F12.
-- Disabled stock online services that had already been taken down and causing
-  errors.
-- Improved the logging system.
-- Added DirectStorage support.
-- Added a splash-screen skip for the SDK.
+- Reduxのインストール、アップデート、ダウングレード、アンインストール、および起動を行うための「Redux Updater」アプリを追加しました。
+- Discord Rich Presenceのサポートを追加しました。
+- Alt+F12キーから、複数のシステムに対応した統合デバッグツールを利用できるようにしました。
+- すでに削除済みであり、エラーの原因となっていた既存のオンラインサービスを無効化しました。
+- ロギングシステムを改善しました。
+- DirectStorageのサポートを追加しました。
+- SDKにスプラッシュ画面のスキップ機能を追加しました。
 
-### Modding Support
+### MOD開発サポート
 
-- Integrated the core modding libraries and tools: SpaceWarp, Patch Manager,
-  V-SwiFT, Shoemaker, and UITK for KSP2.
-- Upgraded the Unity version from 2022.3 to Unity 6.4.
-- Added Redux Template support and the Modding SDK workflow for Redux mods.
-- Added Project Shakespeare, an experimental KSP1 parts mod to KSP2 parts mod
-  converter.
-- Added UITK helpers for event binding, commands, sound handling, localization
-  conversion, app shells, and dialogs.
-- Added shared UI pieces for resizing, drag handles, tooltips, automatic text
-  sizing, and common mod windows.
-- Added an API for mouse-click sort ordering between UITK and UGUI windows.
-- Improved UI-under-cursor checks so stock code accounts for modded UI.
-- Improved the KerbalUI theme and moved away from deprecated UITK experimental
-  controls.
-- Rewrote Patch Manager around Lua scripting, with better diagnostics, generated
-  stubs, patch ordering controls, and config values.
-- Added Patch Manager helpers for selection, audio presets, PAM visibility,
-  caching, summaries, and error reporting.
-- Added a Visual Studio Code extension for Patch Manager Lua workflows.
-- Added REPL support to the SpaceWarp console.
-- Added shared config registration through the Redux and SpaceWarp config
-  system.
-- Improved V-SwiFT variant tracking and attach-node integration.
+- KSP2向けの中核的なMOD開発ライブラリおよびツール（SpaceWarp、Patch
+  Manager、V-SwiFT、Shoemaker、UITK）を統合しました。
+- Unityのバージョンを2022.3からUnity 6.4にアップグレードしました。
+- Reduxテンプレートのサポート、およびRedux用MODの開発に向けたMOD開発SDKワークフローを追加しました。
+- KSP1用パーツMODをKSP2用パーツMODに変換する実験的ツール「プロジェクト・シェイクスピア」を追加しました。
+- イベントバインディング、コマンド、サウンド処理、ローカライゼーション変換、アプリシェル、およびダイアログに関するUITKヘルパーを追加しました。
+- サイズ変更、ドラッグハンドル、ツールチップ、自動テキストサイズ調整機能、および共通のMOD用ウィンドウといった、共有UI要素を追加しました。
+- UITKウィンドウとUGUIウィンドウの間で、マウスクリックによる並び順の制御を行うためのAPIを追加しました。
+- カーソル下のUI判定を改善し、バニラゲームのコードがMODで変更されたUIにも対応できるようにしました。
+- KerbalUIテーマを改善し、非推奨となったUITKの実験的コントロールの使用を廃止しました。
+- Patch
+  ManagerをLuaスクリプトベースで再構築しました。診断機能の強化、スタブの自動生成、パッチ適用順序の制御、設定値の管理といった機能が向上しています。
+- Patch Managerに、選択、オーディオプリセット、PAMの表示設定、キャッシュ、サマリー、エラー報告に関するヘルパー機能を追加しました。
+- Patch ManagerのLuaワークフロー向けVisual Studio Code拡張機能を追加しました。
+- SpaceWarpコンソールにREPLサポートを追加しました。
+- ReduxおよびSpaceWarpの設定システムを通じた、共有設定の登録機能を追加しました。
+- V-SwiFTバリアント追跡およびアタッチノード統合を改善しました。
 
-## Fixed Bugs and Quality Issues
+## バグおよびクオリティ問題の修正
 
-### Construction and VAB
+### 建設およびVAB
 
-- Fixed undo behavior that could disconnect parts, struts, or vessel assemblies
-  instead of restoring the intended state.
+- 「元に戻す」操作の挙動を修正しました。これまでは、本来の状態に戻るはずが、パーツやストラット、あるいは機体構成要素が切り離されてしまうことがありました。
 - Fixed several strut problems, including placement, symmetry, and cross-wiring
   issues.
 - Fixed VAB crash cases and some launch explosions caused by construction bugs.
