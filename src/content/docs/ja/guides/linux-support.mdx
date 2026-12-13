@@ -5,87 +5,81 @@ description: "LinuxでKSP2 Reduxを起動するためのヒント。"
 
 import { Aside } from '@astrojs/starlight/components';
 
-KSP2 Redux can run on Linux through Proton. This page focuses on launching and
-troubleshooting the game itself.
+KSP2 Reduxは、Protonを介してLinux上で動作させることができます。このページでは、ゲームの起動およびトラブルシューティングに焦点を当てます。
 
-<Aside type="tip" title="Steam Launch Required">
-If you are using the Linux version of the Updater, open **Settings** and enable
-**Launch through Steam** if you want to be able to launch the game from the
-Updater.
+<Aside type="tip" title="Steamの起動が必要です">
+UpdaterのLinux版を使用している場合、Updaterからゲームを起動できるようにするには、**設定** を開き、**Steam経由で起動**
+を有効にしてください。
 </Aside>
 
-## Recommended Setup
+## 推奨設定
 
-- Add or launch Redux through Steam.
-- Force a Proton compatibility setup for the game.
-- If the game is unstable at startup, start with windowed launch options first.
+- Steam経由でReduxを追加または起動。
+- ゲームに対して、Proton互換性設定を強制的に適用。
+- 起動時にゲームが不安定になる場合は、まずウィンドウモードで起動するオプションを試してみてください。
 
-Reported working Proton versions include:
+動作が報告されているProtonのバージョンには、以下が含まれます：
 
 - `GE-Proton`
 - `GE-Proton 10-27`
 - `Proton Experimental`
 - `Proton 10`
 
-If one Proton version gives video or startup issues, try `GE-Proton` first.
+特定のProtonバージョンで映像や起動に関する問題が発生する場合は、まず `GE-Proton` を試してみてください。
 
-## Launch Options That Help
+## 役立つ起動オプション
 
-Some Linux users reported better stability when forcing windowed startup.
+一部のLinuxユーザーから、ウィンドウモードで起動するように設定したところ、安定性が向上したとの報告がありました。
 
-Recommended launch arguments to try:
+試してみることを推奨する起動オプション：
 
 ```text
 -popupwindow
 ```
 
-Other reported working options:
+他に報告されている有効なオプション：
 
 ```text
 -window-mode exclusive -screen-fullscreen 0
 ```
 
-Notes:
+注記：
 
-- `-popupwindow` was reported to reduce startup crashes on some systems.
-- Some users needed the game to start windowed first, even if it later switched
-  into fullscreen successfully.
-- If the game crashes immediately or opens to a black screen, test one of the
-  options above before changing anything else.
+- `-popupwindow` を使用すると、一部の環境において起動時のクラッシュが減少するという報告がありました。
+- 一部のユーザーは、後からは問題なくフルスクリーンに切り替えることができたとしても、ゲームの起動時はまずウィンドウモードで起動する必要がありました。
+- ゲームがすぐにクラッシュしたり、起動しても画面が真っ暗なままになったりする場合は、他の設定を変更する前に、上記のオプションのいずれかを試してみてください。
 
-## Known Working Reports
+## 動作確認済み報告
 
-The following Linux environments were reported to work by community members:
+コミュニティメンバーから、以下のLinux環境で動作することが報告されています：
 
-- Arch Linux with Hyprland using GE-Proton
-- Nobara using GE-Proton
-- Bazzite / Fedora Atomic using Proton
-- Linux Mint 22.3 using GE-Proton 10-27
-- Pop!_OS 24 using Proton 10
+- GE-Protonを使用した、Hyprland環境下のArch Linux
+- GE-Protonを使用したNobara
+- Protonを使用した Bazzite / Fedora Atomic
+- GE-Proton 10-27を使用した Linux Mint 22.3
+- Proton 10を使用した Pop!_OS 24
 
 ## トラブルシューティング
 
-### Startup Crashes
+### 起動時のクラッシュ
 
-Try these steps in order:
+以下の手順を順に試してください：
 
-1. Force `GE-Proton`, for example `GE-Proton 10-27`.
-2. Add `-popupwindow` to launch options.
-3. If that does not help, try `-window-mode exclusive -screen-fullscreen 0`.
+1. `GE-Proton`（例: `GE-Proton 10-27`）を強制的に使用。
+2. 起動オプションに `-popupwindow` を追加。
+3. それでも解決しない場合は、`-window-mode exclusive -screen-fullscreen 0` を試してみてください。
 
-### Videos or Intro Playback Issues
+### 動画やイントロの再生に関する問題
 
-Some Linux users reported that default Proton builds had trouble with videos,
-while `GE-Proton` worked correctly. If the game launches poorly or hangs early,
-switch Proton versions before deeper troubleshooting.
+一部のLinuxユーザーから、Protonの標準ビルドでは動画の再生に問題が生じるものの、`GE-Proton`を使用すると正常に動作するという報告が寄せられています。ゲームの起動がうまくいかなかったり、起動直後にフリーズしたりする場合は、本格的なトラブルシューティングを行う前に、まずはProtonのバージョンを切り替えてみてください。
 
-## Reporting Linux Issues
+## Linuxに関する問題の報告
 
-When reporting a Linux-specific problem, include:
+Linux固有の問題を報告する際は、以下を含めてください：
 
-- your distro
-- desktop environment or window manager
-- kernel version
-- GPU and driver version
-- Proton version
-- launch options used
+- あなたのディストリビューション
+- デスクトップ環境またはウィンドウマネージャー
+- カーネルのバージョン
+- GPUとドライバーのバージョン
+- Protonのバージョン
+- 使用されている起動オプション

@@ -147,177 +147,143 @@ Reduxは現在、まだベータ版です。Redux導入前のKSP2（バニラ版
 - 「元に戻す」操作の挙動を修正しました。これまでは、本来の状態に戻るはずが、パーツやストラット、あるいは機体構成要素が切り離されてしまうことがありました。
 - 配置、対称性、配線の交差など、ストラットに関するいくつかの問題を修正しました。
 - VABでのクラッシュや、機体構造の不備に起因する発射時の爆発といった問題を修正しました。
-- Fixed multiple symmetry bugs involving preview ghosts, docking interactions,
-  action groups, radiators, and deployable parts.
-- Fixed stage creation, stage reordering, abort action, docking port, decoupler,
-  and "Add to Staging" edge cases.
-- Fixed copying parts without copying resources.
-- Fixed procedural wings not recalculating mass in the VAB.
-- Fixed VAB camera resets and airplane-mode camera behavior.
-- Fixed first-load fairing creation problems.
-- Fixed several fairing problems, including clipping checks, lag, snapping,
-  diameter selection, shielding, interstage behavior, and transparent materials.
-- Fixed deployable parts being blocked while extending.
-- Fixed Color Manager preset handling, eyedropper behavior, revert behavior,
-  apply mode, and localized button overflow.
-- Fixed docking ports getting stuck unable to dock after nose cones or other VAB
-  attachments.
-- Fixed stock vessels remaining visible on the launch pad after being turned
-  off.
-- Fixed launch buttons failing in certain cases.
-- Fixed cases where launching could leave the player stuck in the VAB after the
-  loading screen.
-- Fixed VAB part info and size category readability problems.
-- Fixed thermal tab availability in the Action Group Manager.
-- Improved VAB performance while placing parts and loading vessel data.
+- プレビュー用ゴースト、ドッキング時の挙動、アクショングループ、ラジエーター、展開可能なパーツに関連する、対称性に関する複数のバグを修正しました。
+- ステージ構成の固定、ステージの並べ替え、中断アクション、ドッキングポート、デカップラー、および「ステージングに追加」に関連する境界的なケースを修正しました。
+- リソースをコピーせずにパーツをコピーするバグを修正しました。
+- VABにおいて、プロシージャル翼の質量が再計算されないバグを修正しました。
+- VABカメラのリセット機能、および飛行機モード時のカメラの挙動を修正しました。
+- 初回読み込み時にフェアリングが生成されない問題を修正しました。
+- クリッピング判定、ラグ、スナップ機能、直径の選択、遮蔽効果、インターステージの挙動、および透明な素材に関連するフェアリングのバグを修正しました。
+- 展開可能なパーツが、展開動作中に何らかの障害物によって阻まれてしまう問題を修正しました。
+- カラーマネージャーにおけるプリセットの処理、スポイトの挙動、元に戻す際の挙動、適用モード、およびローカライズ時にボタンがはみ出してしまう問題を修正しました。
+- ノーズコーンやその他のパーツをVABで取り付けた際、固定式ドッキングポートがスタックし、ドッキングできなくなる問題を修正しました。
+- バニラゲームの機体が、設定で無効化された後も発射台打ち上げメニュー上に表示され続けていた問題を修正しました。
+- 特定の状況下で「発射」ボタンが機能しなくなる問題を修正しました。
+- 発射時に、ロード画面終了後もプレイヤーがVABから出られなくなる問題を修正しました。
+- VABにおけるパーツ情報およびサイズ区分の表示に関する可読性の問題を修正しました。
+- アクショングループマネージャーにおいて、「サーマル」タブが利用可能になるよう修正しました。
+- パーツの配置時や機体データのロード時における、VABのパフォーマンスを改善しました。
 
-### Flight, Map, and Simulation
+### フライト、地図、シミュレーション
 
-- Fixed several maneuver node problems where nodes could stick to the screen,
-  break after saves, disappear after loading, or become impossible to move.
-- Fixed intersect markers not showing in map view without an active maneuver.
-- Fixed map UI and telemetry behavior when targeted vessels are destroyed.
-- Fixed tracking station and map object list issues after renaming vessels or
-  entering KSC.
-- Fixed camera orientation resets between map view, flight view, KSC entry, and
-  part focus.
-- Fixed time warp and physics warp problems around landing gear toggles, staging
-  during physics warp, and Right Alt physics warp behavior.
-- Fixed science experiments continuing after situation changes.
-- Fixed Kerbals being recoverable where they should not be.
-- Fixed solar panels generating power while occluded and solar panel behavior on
-  Laythe.
-- Fixed planted flags disappearing or resetting after SOI changes.
-- Fixed flag-related terrain collider glitches, failed destruction, and invalid
-  planting locations.
-- Fixed flags and miscellaneous object data in the tracking station.
-- Fixed decoupling, undocking, docking, vessel recreation, and focus assignment
-  issues.
-- Fixed docking so vessel combination behaves more reliably.
-- Fixed single-part SAS oscillation and stale SAS telemetry.
-- Fixed wheel torque axes on rotated multi-wheel vessels.
-- Fixed out-of-fuel maneuver duration calculations and infinite-fuel event
-  behavior.
-- Fixed inaccurate orbital lines in other SOIs by accounting for axial tilt.
-- Fixed Kerbol shining through Kerbin and overly bright Jool/Eve clouds.
-- Fixed vessel validity and simulation-state edge cases.
-- Fixed portrait culling cleanup after vessel changes.
+- ノードが画面に張り付いたままになる、セーブ後に機能しなくなる、ロード後に消えてしまう、あるいは移動できなくなる、といったマニューバノードに関するいくつかの問題を修正しました。
+- アクティブなマニューバがない場合、マップビューで交差位置マーカーが表示されない問題を修正しました。
+- ターゲットした機体が破壊された際の、マップUIおよびテレメトリーの挙動を修正しました。
+- 機体名称の変更時やKSCへの移動時に、トラッキングステーションおよびマップビューのオブジェクト一覧で発生していた問題を修正しました。
+- マップビュー、フライトビュー、KSCへの移動、パーツへのフォーカスといった各画面の切り替え時に、カメラの向きがリセットされてしまう問題を修正しました。
+- ランディングギアの切り替え、物理演算加速中のステージング、およびRight
+  Altキーを用いた物理演算加速の挙動に関連する、タイムワープおよび物理演算加速の問題を修正しました。
+- 状況が変化しても科学実験が継続してしまう問題を修正しました。
+- 本来回収できないはずのカーバルが回収できてしまう問題を修正しました。
+- 遮蔽されているにもかかわらずソーラーパネルが発電してしまう問題、およびレイスにおけるソーラーパネルの挙動を修正しました。
+- 作用圏の変更後に立てられた旗が消えたりリセットされたりする問題を修正しました。
+- 旗に関連する地形コライダーの不具合、破壊の失敗、および不適切な設置場所の問題を修正しました。
+- トラッキングステーションにおける旗およびその他のオブジェクトデータを修正しました。
+- 切り離し、ドッキング解除、ドッキング、機体の再生成、およびフォーカス設定に関する問題を修正しました。
+- ドッキングの仕組みを修正し、機体を結合した際の挙動がより安定するようにしました。
+- 単一パーツのSAS振動、および古いSASテレメトリデータを修正しました。
+- 回転させた多輪機体において、車輪のトルク軸を修正しました。
+- 燃料切れ時のマニューバ時間計算、および燃料無限イベントにおける挙動を修正しました。
+- 自転軸の傾きを考慮に入れることで、他の作用圏における軌道線が不正確に表示されていた問題を修正しました。
+- カービンを通してカーボルが光り輝いていた問題と、ジュール/イブの雲が明るすぎた問題を修正しました。
+- 機体の有効性およびシミュレーション状態に関するエッジケースを修正しました。
+- 機体の変更後に発生していた、ポートレートのカリング（表示除外）に関する問題を修正しました。
 
-### Parts, Resources, Thermal, and Modules
+### パーツ、資源、熱、モジュール
 
-- Fixed heat shield tuning problems.
-- Fixed engines with multiple nozzles overheating incorrectly.
-- Fixed Puff and Ant engine category classification.
-- Fixed manufacturer metadata on TVR parts.
-- Fixed radiator activation, extension, and moving-state behavior.
-- Fixed parachute VFX disappearing after quickload and parachute deployment
-  forecasts triggering too early.
-- Fixed edge cases across aerodynamic, deployable, fairing, engine, RCS,
-  reaction wheel, wheel, color, and science modules.
-- Fixed SRB audio after fuel depletion and SRB spool timing on launch.
-- Fixed resource converter and resource lookup behavior in several
-  modded/imported part cases.
+- ヒートシールドの調整に関する問題を修正しました。
+- 複数のノズルを持つエンジンが、誤って過熱してしまう問題を修正しました。
+- パフおよびアントエンジンのカテゴリ分類を修正しました。
+- TVRパーツの製造会社メタデータを修正しました。
+- ラジエーターの展開、展開、および移動状態における挙動を修正しました。
+- クイックロード後にパラシュートのVFXが消失する問題およびパラシュート展開の予測表示が早すぎるタイミングで発生する問題を修正しました。
+- 空力、展開機構、フェアリング、エンジン、RCS、リアクションホイール、車輪、色、および科学モジュールに関連するエッジケースを修正しました。
+- 燃料切れ後のSRB音、および打ち上げ時のSRB回転数上昇タイミングを修正しました。
+- MODで追加されたパーツやインポートされたパーツの一部において、資源変換および資源検索の挙動を修正しました。
 
 ### EVA
 
-- Fixed Kerbals rotating endlessly.
-- Fixed Kerbal and sample container animations getting out of sync during time
-  warp.
-- Fixed Kerbal ground-check errors.
-- Fixed invalid flag-planting behavior on spacecraft.
+- カーバルが延々と回転し続ける問題を修正しました。
+- タイムワープ中にカーバルやサンプルコンテナのアニメーションが同期しなくなる問題を修正しました。
+- カーバルの接地判定に関するエラーを修正しました。
+- 宇宙船に旗を立てる際の不適切な挙動を修正しました。
 
-### Science, Missions, and Tutorials
+### サイエンス、ミッション、チュートリアル
 
-- Fixed missions completing without their actual objectives being completed.
-- Fixed missions being impossible or unlocking at the wrong time.
-- Fixed incorrect objective text, reward values, and mission granter
-  assignments.
-- Fixed primary mission video pop-up ordering.
-- Fixed tier unlock animation playback.
-- Fixed disabling Cadet Orientation breaking mission completion.
-- Fixed localized biome and mission text problems.
-- Fixed Laythe ocean crashes not counting correctly for mission objectives.
-- Fixed science experiments causing load errors.
-- Fixed science transmission through relays.
-- Fixed science reward UI display limits.
-- Fixed default placeholder text appearing in science reports.
+- 本来の目標を達成していないにもかかわらず、ミッションが完了してしまう不具合を修正しました。
+- ミッションが達成不可能になっていたり、本来とは異なるタイミングでアンロックされたりする問題を修正しました。
+- 誤っていた目標テキスト、報酬値、およびミッション依頼者の割り当てを修正しました。
+- メインミッションの動画ポップアップが表示される順序を修正しました。
+- レベルアンロック時のアニメーション再生を修正しました。
+- FTUEを無効にするとミッション完了に支障をきたす問題を修正しました。
+- バイオームおよびミッションのローカライズテキストに関する問題を修正しました。
+- レイスの海への墜落がミッション目標において正しくカウントされない不具合を修正しました。
+- 科学実験が読み込みエラーを引き起こしていた問題を修正しました。
+- 中継器を介したサイエンスデータの送信を修正しました。
+- サイエンス報酬のUI表示制限を修正しました。
+- 研究レポートにデフォルトのプレースホルダーテキストが表示される問題を修正しました。
 
-### UI, Menus, and Localization
+### UI、メニュー、ローカライゼーション
 
-- Fixed resolution labels, non-standard resolutions, settings sliders, hover
-  sounds, and settings-menu localization.
-- Fixed the navball state after reverting to launch and improved navball
-  map-view wording.
-- Fixed vertical speed scaling and Tracking Station unit display issues.
-- Fixed heat gauge clarity and part heating bars hiding behavior.
-- Fixed action group labels, science category display, non-stageable resource
-  naming, and vessel action buttons.
-- Fixed cheat menu dropdown text and docking-related menu errors.
-- Fixed F2 hiding behavior for stock UI, Redux UI, SpaceWarp UI, mod windows,
-  part outlines, heating bars, and the assembly parts picker.
-- Fixed UI locks getting stuck after windows close.
-- Fixed several UITK window issues, including dragging, multiline text fields,
-  offscreen spawning, scroll speed, tooltip positioning, game input blocking,
-  and window layering.
-- Fixed scrolling over modded windows also zooming the game.
-- Fixed SpaceWarp console log display and console styling.
-- Fixed mods menu setting buttons and version notifications.
-- Fixed Mission Control categories remaining clickable when collapsed.
-- Fixed mission description rich text rendering.
-- Fixed R&D Center node readability and ultrawide parallax behavior.
-- Fixed campaign folders being deleted when empty.
-- Fixed escape-menu flag setting and live language switching.
-- Fixed Statistics window interactions that could block reverting or loading
-  non-campaign saves.
-- Fixed UI breakage from Chinese, Japanese, and Korean localization.
-- Improved font fallback safeguards.
-- Fixed text overflow and readability issues in part subtitles, throttle text,
-  color manager buttons, flag site names/descriptions, part sizes, and localized
-  UI.
-- Fixed common loading-state and UI lifetime errors across Redux and stock UI.
+- 解像度ラベル、非標準の解像度、設定スライダー、ホバー時のサウンド、および設定メニューのローカライズの問題を修正しました。
+- 打ち上げに戻った際のナビボールの状態を修正し、ナビボールのマップビューにおける表記を改善しました。
+- 垂直速度のスケーリングおよびトラッキングステーションでのユニット表示に関する問題を修正しました。
+- ヒートゲージの視認性を改善し、パーツの加熱バーを隠す挙動を修正しました。
+- アクショングループのラベル、サイエンスカテゴリの表示、ステージング不可資源の名称、および機体のアクションボタンを修正しました。
+- チートメニューのドロップダウン内のテキスト、およびドッキング関連のメニューエラーを修正しました。
+- バニラゲームUI、Redux UI、SpaceWarp
+  UI、MODのウィンドウ、パーツの輪郭表示、加熱バー、および組み立て時のパーツ選択メニューにおいて、F2キーによる非表示化の挙動を修正しました。
+- ウィンドウを閉じた後、UIのロックが解除されずに残ってしまう問題を修正しました。
+- ドラッグ操作、複数行テキストフィールド、画面外への生成、スクロール速度、ツールチップの配置、ゲーム入力のブロック、ウィンドウの重なり順といった、UITKウィンドウに関するいくつかの問題を修正しました。
+- MODで追加されたウィンドウ上でスクロールを行うと、ゲーム画面のズームも同時に発生してしまう不具合を修正しました。
+- SpaceWarpのコンソールログ表示およびコンソールのスタイルを修正しました。
+- MODメニューの設定ボタンおよびバージョン通知を修正しました。
+- 折りたたまれた状態のミッションコントロールカテゴリがクリック可能なままになっていた問題を修正しました。
+- ミッションデスクリプションのリッチテキスト表示を修正しました。
+- 研究開発センターのノードの視認性、およびウルトラワイド環境におけるパララックスの挙動を修正しました。
+- 空になったキャンペーンフォルダーが削除されてしまう問題を修正しました。
+- エスケープメニューの旗の設定および、プレイ中の言語切り替え機能を修正しました。
+- 「統計」ウィンドウにおける操作が、セーブデータの復元や、キャンペーン以外のセーブデータの読み込みを妨げてしまう可能性があった問題を修正しました。
+- 中国語・日本語・韓国語へのローカライゼーションに伴うUIの崩れを修正しました。
+- フォントフォールバックの保護機能を強化しました。
+- パーツのサブタイトル、スロットル表示、カラーマネージャーのボタン、旗の名称やデスクリプション、パーツサイズ、およびローカライズされたUIにおいて、テキストの表示崩れや読みづらさといった問題を修正しました。
+- ReduxおよびバニラゲームのUIにおいて、読み込み状態やUIのライフサイクルに関連する一般的なエラーを修正しました。
 
-### Graphics, FX, Audio, and Environments
+### グラフィックス、エフェクト、オーディオ、環境
 
-- Fixed other moons not being visible while inside a moon's SOI.
-- Fixed Dres' rings rendering behind the planet.
-- Fixed mission control shader display color.
-- Fixed VAB lighting and part color darkening.
-- Fixed ring particles duplicating when switching camera modes.
-- Fixed FX behavior when teleporting.
-- Fixed countdown timing and countdown-on-load behavior.
-- Fixed Mission Control lighting issues.
+- 天体の衛星の作用圏内にいる際、他の衛星が見えなくなる問題を修正しました。
+- ドレスの環が惑星の背後に描画される問題を修正しました。
+- ミッションコントロールのシェーダー表示色を修正しました。
+- VABのライティングおよびパーツの色の暗化を修正しました。
+- カメラモードを切り替えた際に環のパーティクルが重複して表示される問題を修正しました。
+- テレポート時のエフェクトの挙動を修正しました。
+- カウントダウンのタイミング、および読み込み時のカウントダウンの挙動を修正しました。
+- ミッションコントロールのライティングに関する問題を修正しました。
 
-### Modding and SDK
+### MOD開発およびSDK
 
-- Fixed configuration callbacks firing before new values were applied.
-- Fixed mod localization override behavior.
-- Fixed Patch Manager caching, sole-selector patches, parser error counting, and
-  editor invalidation.
-- Reduced Patch Manager performance and allocation overhead.
-- Fixed runtime prefab changes carrying back to prefab files on disk in the
-  editor.
-- Fixed V-SwiFT variant resets, attach-node integration, and Patch Manager
-  integration.
-- Fixed flight-state transform activation for imported parts.
+- 新しい値が適用される前に、設定関連のコールバックが実行されてしまう問題を修正しました。
+- MODによるローカライゼーションの上書き挙動を修正しました。
+- Patch Managerにおけるキャッシュ、単一セレクタ指定のパッチ、パーサーエラーのカウント、およびエディタの無効化処理を修正しました。
+- Patch Managerのパフォーマンスを向上させ、割り当てオーバーヘッドを低減しました。
+- エディター上で実行時にプレハブへ加えた変更が、ディスク上のプレハブファイルに反映されてしまう問題を修正しました。
+- V-SwiFTバリアントのリセット、アタッチノードの統合、およびPatch Managerの統合を修正しました。
+- インポートされたパーツにおいて、飛行状態トランスフォームの有効化に関する問題を修正しました。
 
-### Performance and Stability
+### パフォーマンスおよび安定性
 
-- Enabled Unity multithreaded rendering settings.
-- Reduced general transform synchronization overhead and refactored code that
-  depended on automatic transform syncing.
-- Improved CollisionManager scalability for large vessels and moved more
-  collision callback work to multithreaded APIs.
-- Used ECS and Burst for TransformModel calculations.
-- Reduced map-view allocation pressure and RelativeOrbitSolver overhead.
-- Reduced allocation pressure in background part systems, thermal code, solar
-  panels, RCS, wheels, engines, resources, drag, the message center, sessions,
-  and data contexts.
-- Cached expensive ownership and getter lookups in frequently used code.
-- Removed unused IMGUI event processing.
-- Reduced save UI hierarchy and layout overhead.
-- Improved orphaned part scanning.
-- Improved DeltaV stage timing calculations.
-- Fixed memory leaks and unnecessary rebuilds in thermal code.
-- Reduced overhead for vessels orbiting Kerbol.
-- Improved VAB performance and part placement responsiveness.
-- Reduced DirectStorage-enabled loading overhead where supported.
+- Unityのマルチスレッドレンダリング設定を有効にしました。
+- 一般的なトランスフォーム同期のオーバーヘッドを削減し、自動トランスフォーム同期に依存していたコードをリファクタリングしました。
+- 大型の機体に対するCollisionManagerのスケーラビリティを向上させ、衝突コールバックに関連する処理の多くをマルチスレッド対応のAPIへと移行しました。
+- TransformModelの計算にECSとBurstを使用しました。
+- マップビューの割り当て負荷およびRelativeOrbitSolverのオーバーヘッドを低減しました。
+- バックグラウンドの各サブシステム（コード実行、ソーラーパネル、RCS、車輪、エンジン、リソース、空気抵抗、メッセージセンター、セッション、データコンテキストなど）におけるメモリー割り当て負荷を低減しました。
+- 頻繁に使用されるコードにおいて、負荷の高い所有権確認やゲッター参照をキャッシュしました。
+- 使用されていないIMGUIイベント処理を削除しました。
+- セーブUIの階層およびレイアウトのオーバーヘッドを削減しました。
+- 孤立したパーツのスキャンを改善しました。
+- デルタV段階のタイミング計算を改善しました。
+- サーマル関連コードにおけるメモリーリークおよび不要な再構築を修正しました。
+- カーボルを周回する機体にかかるオーバーヘッドを削減しました。
+- VABのパフォーマンスおよびパーツ配置時の応答性を改善しました。
+- 対応環境において、DirectStorageを利用した際の読み込みオーバーヘッドを低減しました。

@@ -5,115 +5,89 @@ description: "KSP2 Redux Updaterおよびゲーム本体でよく発生する問
 
 import { Aside } from '@astrojs/starlight/components';
 
-This page covers the problems people run into most often when installing and
-starting Redux, and what to send when you ask for help. For the installation
-steps themselves, see the [installation guide](/guides/installation/).
+このページでは、Reduxのインストールや起動の際によくある問題と、サポートが必要な際に提示すべき情報について説明します。インストール手順そのものについては、
+[インストールガイド](/guides/installation/) を参照してください。
 
-## Before Anything Else
+## 何よりもまず
 
-- Use the newest [Redux Updater](/download/). It checks for a new version of
-  itself when it starts
-- Install the newest Redux version in the Updater
-- Check which release channel you are on in the Updater settings. The
-  **snapshot** channel has test builds that can break at any time. If you want
-  the tested release, switch to **stable**
+- 最新の [Redux Updater](/download/) を使用してください。起動時に、新しいバージョンがあるかどうかを確認します。
+- Updaterで最新バージョンのReduxをインストールしてください
+- Updaterの設定で、現在どのリリースチャンネルが選択されているか確認してください。 **snapshot**
+  チャンネルには、いつ不具合が発生してもおかしくないテストビルドが含まれています。動作が検証されたリリース版が欲しい場合は、 **stable**
+  に切り替えてください。
 
-## Problems in the Updater
+## Updaterにおける問題
 
-### KSP2 Install Not Found
+### KSP2のインストールが見つかりません
 
-The Updater looks for KSP2 by itself. If it finds none, it offers to download
-the game with your Steam account. If you already have the game, add its folder
-in the settings tab instead.
+Updaterは自動的にKSP2を探します。見つからない場合は、Steamアカウントを使用してゲームをダウンロードするよう提案します。すでにゲームを所有している場合は、設定タブからゲームのフォルダーを追加してください。
 
-### Couldn't Detect Game Version
+### ゲームのバージョンを検出できませんでした
 
-The Updater could not read which version of KSP2 is installed. Verify the game
-files through Steam or Epic, or reinstall the game, then try again.
+Updaterが、インストールされているKSP2のバージョンを読み取ることができませんでした。SteamまたはEpicを通じてゲームファイルを検証するか、ゲームを再インストールしてから、再度お試しください。
 
-### Not Enough Disk Space
+### ディスクの空き容量が不足しています
 
-The message says how much space is needed and which drive it is needed on. Free
-up space on that drive and try again. Nothing was changed, so the game is as it
-was.
+メッセージには、必要な空き容量と、その容量を確保すべきドライブが示されています。該当するドライブの空き容量を増やしてから、再度試してください。何も変更は加えていないため、ゲームの状態はそのままです。
 
-An install needs room in more than one place: on the drive with the game, and on
-the system drive, where the Updater keeps its downloads and temporary files.
+インストールを行うには、複数の場所に空き容量が必要です。具体的には、ゲームをインストールするドライブと、Updaterがダウンロードファイルや一時ファイルを保存するシステムドライブのそれぞれに、空き容量を確保しておく必要があります。
 
-### "Insufficient or unknown preparation space"
+### 「準備スペースが不十分、または不明」
 
-The full message is "Insufficient or unknown preparation space. Required N bytes
-plus reserve."
+メッセージの全文は「準備スペースが不足しているか、不明です。Nバイトに加え、予備領域が必要です。」です。
 
-Before it touches the game, the Updater prepares the game files in its own
-storage folder. That folder is on the system drive (`%LOCALAPPDATA%\Ksp2Redux`
-on Windows), also when the game itself is on another drive. The number in the
-message is in bytes, so 26,000,000,000 bytes is about 26 GB. Free that much on
-the system drive, plus half a gigabyte, and try again.
+Updaterは、ゲーム本体に手を加える前に、自身のストレージフォルダ内でゲームファイルの準備を行います。このフォルダは、ゲーム本体が別のドライブにインストールされている場合であっても、システムドライブ（Windowsの場合は
+`%LOCALAPPDATA%\Ksp2Redux`）上に作成されます。メッセージに記載されている数値はバイト単位であり、26,000,000,000バイトはおよそ26GBに相当します。システムドライブ上にその容量分に加え、さらに0.5GB（500MB）程度の空き容量を確保してから、再度試してみてください。
 
-### Game Files In Use
+### ゲームファイルが使用中です
 
-Something has a game file open. Close KSP2, and any Unity project that uses the
-same KSP2 folder, then try again. Nothing was changed.
+何らかのプロセスがゲームファイルを開いています。KSP2、および同じKSP2フォルダーを使用しているUnityプロジェクトをすべて終了してから、再度試してください。何も変更は行われませんでした。
 
-### Download Failed
+### ダウンロード失敗
 
-The Updater can download from two sources. When one fails it asks whether to
-retry with the other. Say yes. Files that were already downloaded and verified
-are reused.
+Updaterは2つのソースからダウンロードを行うことができます。一方のソースで失敗した場合は、もう一方のソースで再試行するかどうかが尋ねられますので、「はい」を選択してください。すでにダウンロード済みで検証も完了しているファイルは、そのまま再利用されます。
 
-### "Does not match expected hash" or "Cannot apply patch"
+### 「期待されるハッシュと一致しません」または「パッチを適用できません」
 
-The game files are not the ones the patch was made for. Verify the game files
-through Steam or Epic, check that the Updater points at the right copy of the
-game, and install again.
+ゲームファイルが、パッチの対象となっているものと一致していません。SteamまたはEpicを通じてゲームファイルの整合性を確認し、Updaterが正しいゲームのインストール先を指していることを確認した上で、再度インストールを行ってください。
 
-### The Install Failed Halfway
+### インストールが途中で失敗しました
 
-A failed install is rolled back by itself to the state before it started. If the
-log says that Redux may be in an invalid state, use **Uninstall Redux** in the
-settings tab, which puts the game back to stock KSP2, and install again.
+インストールに失敗した場合、自動的にインストール開始前の状態へとロールバックされます。ログに「Reduxが不正な状態になっている可能性がある」といった旨が記載されている場合は、設定タブにある「Reduxをアンインストール」を実行してください。これによりゲームがKSP2のバニラ状態に戻りますので、その後、再度インストールを行ってください。
 
-On Windows, the **Repair to selected version** button puts the files of the
-selected version back in place.
+Windowsでは、 **選択したバージョンに修復** ボタンを使用すると、選択したバージョンのファイルが元の場所に戻されます。
 
-### The Updater Won't Close
+### Updaterが閉じない
 
-While an install or update is running, the Updater asks you to wait, because
-closing would leave the game half updated. Cancel the install on the home tab,
-or wait for it to finish.
+インストールやアップデートの実行中は、途中で終了するとゲームが中途半端な状態になってしまうため、Updaterは待機を求めます。インストールを中止したい場合はホームタブから操作を行うか、あるいは完了するまでそのままお待ちください。
 
-### Getting Your Saves Back
+### セーブデータを復元
 
-The Updater backs up your saves and crafts before every install, update and
-uninstall, and keeps the five newest backups. You can restore one from the
-settings tab.
+Updaterは、インストール、アップデート、アンインストールを行うたびにセーブデータやクラフトファイルをバックアップし、最新の5件を保持します。設定タブから、それらのバックアップを復元することができます。
 
-## The Game Won't Start
+## ゲームが起動しない
 
-### "Couldn't start the game"
+### 「ゲームを起動できませんでした」
 
-The game was moved or removed, or antivirus software blocked it. Check that the
-folder in the Updater settings is where the game is, and that your antivirus has
-not quarantined files in it.
+ゲームが移動または削除されたか、あるいはウイルス対策ソフトによってブロックされた可能性があります。アップデーターの設定で指定されているフォルダーにゲームが実際に存在しているか、また、ウイルス対策ソフトがそのフォルダー内のファイルを隔離していないかを確認してください。
 
-### It Crashes or Shows a Black Screen at Startup
+### 起動時にクラッシュする、または画面が真っ暗になる
 
-- Remove your mods and try again. Mods made for stock KSP2 need an update to
-  work with Redux, see [mod compatibility](/guides/mod-compatibility/)
+- MODをすべて外した状態で、再度試してみてください。バニラゲームの『KSP2』向けに作成されたMODは、『Redux』で動作させるために更新が必要です。詳細は
+  [MODの互換性](/guides/mod-compatibility/) を参照してください。
 - Turn on **Disable gfx jobs** in the Updater settings. It is a workaround for
   crashes on some hardware
 - Try starting in a window, which some players report helps: put `-popupwindow`
   in **Launch arguments** in the Updater settings. Launch arguments are ignored
   when **Launch via Steam** is on, so set them in Steam in that case
 
-### On Linux
+### Linux では
 
 The Updater can only start the game through Steam on Linux, so turn on **Launch
 via Steam** in the settings. The [Linux guide](/guides/linux-support/) has the
 Proton versions and launch options that people report working.
 
-### On macOS
+### macOS では
 
 - If macOS refuses to open the Updater, follow the steps in the [installation
   guide](/guides/installation/)

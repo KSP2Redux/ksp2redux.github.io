@@ -7,112 +7,103 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 現在のステータス
 
-<Aside type="caution" title="Mods Require Updates">
-Due to the transition from BepInEx to an integrated mod loader, as well as
-improvements to the modding API, current mods will need to be updated to work
-with Redux.
+<Aside type="caution" title="MODの更新が必要">
+BepInExから統合型MODローダーへの移行、およびMOD開発APIの改善に伴い、既存のMODをReduxで動作させるにはアップデートが必要となります。
 </Aside>
 
-## Asset-Only Mods
+## アセットのみのMOD
 
-Some asset-only mods (particularly part mods) may work out of the box with
-Redux, but we do not guarantee compatibility at this time.
+アセットのみを含む一部のMOD（特にパーツMOD）は、Redux環境下でそのまま動作する可能性がありますが、現時点では互換性を保証するものではありません。
 
-**What are asset-only mods?**
-- Part mods that only add models, textures, and configs
-- Visual mods that replace textures or models
-- Mods without code/plugins
+**「アセットのみのMOD」とは何ですか？**
+- モデル、テクスチャ、設定ファイルのみを追加するパーツMOD
+- テクスチャやモデルを置き換えるビジュアルMOD
+- コードやプラグインを伴わないMOD
 
-## Code Mods
+## コードMOD
 
-Most code-based mods will require updates to work with Redux:
+コードベースのMODの多くは、Reduxに対応させるために更新が必要となります。
 
-### What Changed?
-1. **Mod Loader:** Transition from BepInEx to integrated mod loader
-2. **Modding API:** Improvements and changes to the modding API
-3. **Core Systems:** Some game systems have been rewritten (e.g.,
-   TransformFrame)
+### 何が変わったのですか？
+1. **MODローダー:** BepInExから統合型MODローダーへ移行
+2. **MOD開発API:** MOD開発APIの改善および変更
+3. **コアシステム:** 一部のゲームシステムが書き直されました（例: TransformFrame）
 
-### For Mod Users
+### MODユーザーの方へ
 
-Be patient as mod developers update their mods for Redux compatibility. Check
-the mod's page or contact the developer for Redux compatibility status.
+MOD開発者がReduxに対応させるためのアップデートを行うまで、しばらくお待ちください。Reduxへの対応状況については、各MODのページを確認するか、開発者に問い合わせてみてください。
 
-### For Mod Developers
+### MOD開発者の方へ
 
-We are actively working on:
-- **Modding Documentation:** Guides for Redux modding at
-  [modding.ksp2redux.org](https://modding.ksp2redux.org)
-- **Migration Assistance:** Helping modders update their mods
-- **Unmaintained Mods:** Updating popular unmaintained mods ourselves
+Reduxチームは現在、以下のことに積極的に取り組んでいます：
+- **MOD開発ドキュメンテーション:** ReduxのMOD開発に関するガイドは
+  [modding.ksp2redux.org](https://modding.ksp2redux.org) にあります
+- **移行支援:** MOD開発者によるMODのアップデートをサポート
+- **メンテナンスされていないMOD：** 人気があるもののメンテナンスが途絶えたMODを、Reduxチームがアップデート
 
 <Aside type="tip">
-If you're a modder interested in migrating your mods to Redux, reach out in the
-**#🟡redux-chat** channel on the [KSP2 Redux
-Discord](https://discord.gg/ksp2redux) or DM @safarte.
+MODをReduxへ移行することに関心があるMOD開発者の方は、[KSP2 Redux
+Discord](https://discord.gg/ksp2redux)の **#🟡redux-chat** チャンネルで連絡するか、@safarte
+までDMを送ってください。
 </Aside>
 
-## Redux Modding SDK
+## ReduxMOD開発SDK
 
-Redux introduces a revolutionary modding experience:
+Reduxは、革新的なMOD開発体験をもたらします：
 
-### Unity Editor Integration
-- Test mods by running KSP2 directly in Unity Editor
-- Iterate in seconds instead of minutes
-- Access Unity's full debugging and development tools
-- Use custom inspectors and Unity package libraries
+### Unityエディター統合
+- Unityエディター上でKSP2を直接起動し、MODをテストできます
+- 数分ではなく、数秒で反復を行う
+- Unityのすべてのデバッグツールおよび開発ツールにアクセス
+- カスタムインスペクターやUnityパッケージライブラリを活用
 
-### Benefits for Modders
-1. **Rapid Iteration:** Changes can be tested immediately
-2. **Better Debugging:** Full Unity debugging tools at your disposal
-3. **Easier Development:** No compile-test-restart cycle
-4. **Better APIs:** Improved and more comprehensive modding endpoints
+### MOD開発者にとってのメリット
+1. **迅速な反復：** 変更を即座にテストできます
+2. **デバッグの強化:** Unityのデバッグツール一式が利用可能
+3. **開発の容易化:** 「コンパイル→テスト→再起動」というサイクルが不要
+4. **より優れたAPI:** 改善され、より包括的になったMOD開発用エンドポイント
 
-See our [blog post on Unity Editor
-integration](/blog/modding-tools-unity-editor/) for more details.
+詳細については、 [Unityエディタ統合に関するブログ記事](/blog/modding-tools-unity-editor/) をご覧ください。
 
-## Checking Mod Compatibility
+## MODの互換性を確認
 
-### Before Installing a Mod
+### MODをインストールする前に
 
-1. Check if the mod page mentions Redux compatibility
-2. Look for "Redux" or a Redux version (v0.2.3.0 or newer) in the supported
-   versions. A mod that only lists v0.2.2.0 was made for stock KSP2
-3. Check the mod's discussion page or Discord for Redux compatibility info
-4. Test in a separate Redux install if possible
+1. MODページにReduxとの互換性について記載があるか確認してください
+2. 対応バージョンの中に「Redux」またはRedux版（v0.2.3.0以降）が含まれているか確認してください。v0.2.2.0のみが記載されているMODは、KSP2のバニラ環境向けに作成されたものです
+3. Reduxとの互換性に関する情報は、MODのディスカッションページまたはDiscordで確認してください
+4. 可能であれば、別のRedux環境でテストしてください
 
-### After Installing a Mod
+### MODをインストールした後
 
-- Watch for errors in the logs
-- Test functionality thoroughly
-- Report issues to the mod developer (not the Redux team unless you're sure it's
-  a Redux issue)
+- ログにエラーがないか確認してください
+- 機能を徹底的にテストしてください
+- 問題はMOD開発者に報告してください（Reduxに起因する問題だと確信できる場合を除き、Reduxチームには報告しないでください）
 
-## Contributing to Mod Compatibility
+## MODの互換性向上への貢献
 
-Mod developers can help by:
-- Updating mods for Redux compatibility
-- Clearly marking compatibility status on mod pages
-- Joining our Discord to stay informed about API changes
-- Providing feedback on the modding API
+MOD開発者は、以下のような形で貢献できます：
+- Reduxとの互換性を確保するためにMODを更新
+- MODページ上で互換性状況を明確に表示
+- Discordに参加して、APIの変更に関する最新情報を把握
+- MOD開発APIに関するフィードバックの提供
 
-## Popular Mods Status
+## 人気MODの状況
 
-We're working on updating popular unmaintained mods ourselves. Check the Discord
-for the latest compatibility list.
+現在、更新が停止している人気MODについて、私たち自身でアップデート作業を進めています。最新の互換性リストについては、Discordをご確認ください。
 
-## Future Plans
+## 今後の計画
 
-- CKAN integration for easy mod management
-- Example mods demonstrating best practices
+- CKAN統合による、手軽なMOD管理
+- ベストプラクティスを示すMODの例
 
-## Getting Help
+## サポートを受ける
 
-**For Players:**
-- #🟡redux-chat on [Discord](https://discord.gg/ksp2redux)
-- Check mod pages for Redux compatibility status
+**プレイヤー向け:**
+- [KSP 2 Redux Discord](https://discord.gg/ksp2redux) の#🟡redux-chat
+- Reduxとの互換性状況については、各MODのページを確認してください
 
-**For Mod Developers:**
-- #🟡redux-chat for general discussion
-- DM @safarte or @.munix for migration help
-- Read the [modding documentation](https://modding.ksp2redux.org)
+**MOD開発者向け:**
+- #🟡redux-chat（全般的な議論用）
+- 移行に関するサポートが必要な場合は、@safarte または @.munix までDMを送ってください
+- [MOD開発ドキュメンテーション](https://modding.ksp2redux.org) を読んでください
