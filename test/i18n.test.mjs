@@ -148,7 +148,7 @@ test('a language has its own version of a page only where it has its own text', 
   assert.equal(hasOwnVersion('de', '/guides/new-guide/', ids, blogLocales), false)
   // The blog index and author pages follow the languages that have a blog.
   assert.equal(hasOwnVersion('de', '/blog/', ids, blogLocales), true)
-  assert.equal(hasOwnVersion('de', '/blog/authors/munix/', ids, blogLocales), true)
+  assert.equal(hasOwnVersion('de', '/blog/authors/safarte/', ids, blogLocales), true)
   assert.equal(hasOwnVersion('ja', '/blog/', ids, blogLocales), false)
   assert.equal(hasOwnVersion('ja', '/blog/2/', ids), false)
   // Pages translated through the catalogs exist in every active language.
