@@ -10,11 +10,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 何よりもまず
 
-- 最新の [Redux Updater](/download/) を使用してください。起動時に、新しいバージョンがあるかどうかを確認します。
+- 最新の [Redux Updater](/download/) を使用してください。起動時に、新しいバージョンがあるかどうかを確認します
 - Updaterで最新バージョンのReduxをインストールしてください
 - Updaterの設定で、現在どのリリースチャンネルが選択されているか確認してください。 **snapshot**
   チャンネルには、いつ不具合が発生してもおかしくないテストビルドが含まれています。動作が検証されたリリース版が欲しい場合は、 **stable**
-  に切り替えてください。
+  に切り替えてください
 
 ## Updaterにおける問題
 
@@ -34,7 +34,7 @@ Updaterが、インストールされているKSP2のバージョンを読み取
 
 ### 「準備スペースが不十分、または不明」
 
-メッセージの全文は「準備スペースが不足しているか、不明です。Nバイトに加え、予備領域が必要です。」です。
+メッセージの全文は「準備スペースが不足しているか、不明です。Nバイトに加え、予備領域が必要です。」です
 
 Updaterは、ゲーム本体に手を加える前に、自身のストレージフォルダ内でゲームファイルの準備を行います。このフォルダは、ゲーム本体が別のドライブにインストールされている場合であっても、システムドライブ（Windowsの場合は
 `%LOCALAPPDATA%\Ksp2Redux`）上に作成されます。メッセージに記載されている数値はバイト単位であり、26,000,000,000バイトはおよそ26GBに相当します。システムドライブ上にその容量分に加え、さらに0.5GB（500MB）程度の空き容量を確保してから、再度試してみてください。
@@ -53,7 +53,8 @@ Updaterは2つのソースからダウンロードを行うことができます
 
 ### インストールが途中で失敗しました
 
-インストールに失敗した場合、自動的にインストール開始前の状態へとロールバックされます。ログに「Reduxが不正な状態になっている可能性がある」といった旨が記載されている場合は、設定タブにある「Reduxをアンインストール」を実行してください。これによりゲームがKSP2のバニラ状態に戻りますので、その後、再度インストールを行ってください。
+インストールに失敗した場合、自動的にインストール開始前の状態へとロールバックされます。ログに「Reduxが不正な状態になっている可能性がある」といった旨が記載されている場合は、設定タブにある
+**Reduxをアンインストール** を実行してください。これによりゲームがKSP2のバニラ状態に戻りますので、その後、再度インストールを行ってください。
 
 Windowsでは、 **選択したバージョンに修復** ボタンを使用すると、選択したバージョンのファイルが元の場所に戻されます。
 
@@ -74,86 +75,72 @@ Updaterは、インストール、アップデート、アンインストール�
 ### 起動時にクラッシュする、または画面が真っ暗になる
 
 - MODをすべて外した状態で、再度試してみてください。バニラゲームの『KSP2』向けに作成されたMODは、『Redux』で動作させるために更新が必要です。詳細は
-  [MODの互換性](/guides/mod-compatibility/) を参照してください。
-- Turn on **Disable gfx jobs** in the Updater settings. It is a workaround for
-  crashes on some hardware
-- Try starting in a window, which some players report helps: put `-popupwindow`
-  in **Launch arguments** in the Updater settings. Launch arguments are ignored
-  when **Launch via Steam** is on, so set them in Steam in that case
+  [MODの互換性](/guides/mod-compatibility/) を参照してください
+- Updaterの設定で **グラフィックスジョブ（gfx jobs）を無効にする**
+  を有効にしてください。これは、一部のハードウェア環境で発生するクラッシュに対する回避策です
+- ウィンドウモードで起動してみることをお勧めします。これで改善したという報告が一部のプレイヤーから寄せられています。Updaterの設定にある
+  **起動オプション** の欄に `-popupwindow` と入力してください。なお、 **Steam経由で起動**
+  が有効になっている場合、この起動オプションは無視されてしまうため、その際はSteam側で設定を行ってください
 
 ### Linux では
 
-The Updater can only start the game through Steam on Linux, so turn on **Launch
-via Steam** in the settings. The [Linux guide](/guides/linux-support/) has the
-Proton versions and launch options that people report working.
+Linux環境において、UpdaterはSteam経由でしかゲームを起動できません。そのため、設定で **Steam経由で起動** を有効にしてください。
+[Linuxサポートガイド](/guides/linux-support/)
+には、実際に動作が確認されているProtonのバージョンや起動オプションが記載されています。
 
 ### macOS では
 
-- If macOS refuses to open the Updater, follow the steps in the [installation
-  guide](/guides/installation/)
-- If the Updater asks for Rosetta, run `softwareupdate --install-rosetta
-  --agree-to-license` in Terminal
-- If the Updater opens but the game does not start, run this once in Terminal
-  and try again:
+- macOSでUpdaterを開けない場合は、 [インストールガイド](/guides/installation/) の手順に従ってください
+- UpdaterがRosettaを要求した場合は、ターミナルで
+  `softwareupdate --install-rosetta --agree-to-license` を実行してください
+- Updaterは開くもののゲームが起動しない場合は、ターミナルで以下のコマンドを一度実行してから、再度試してみてください：
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/KSP2 Redux.app"
 ```
 
-## Problems in a Snapshot
+## スナップショット版における問題
 
-<Aside type="note" title="Snapshots only">
-These settings are in the 0.2.9 snapshots, not in the stable release. See
-[Snapshot Features](/guides/snapshots/).
+<Aside type="note" title="スナップショットのみ">
+これらの設定は0.2.9スナップショットに含まれており、ステーブル版リリースには含まれていません。[スナップショット機能](/guides/snapshots/)を参照してください。
 </Aside>
 
-Snapshots replace large parts of the game, and each new system has a setting
-that goes back to the old one or lowers its cost. If something broke after
-switching to a snapshot, these are worth trying before you report it:
+スナップショットはゲームの大部分を置き換えるものです。導入された各新システムには、旧仕様に戻したり、その負荷を軽減したりするための設定が用意されています。スナップショットへの切り替え後に何らかの不具合が生じた場合は、報告を行う前に、まずはこれらの設定を試してみることをお勧めします。
 
-- **Vessels bend, shake or fall apart in new ways**: the Analytical Joints
-  setting in the main menu switches from the new vessel physics back to the
-  older per-part joints
-- **Low frame rate with engines running**: the plume quality setting has a
-  Medium level, and can switch from the volumetric plumes to the older ones
-- **Terrain problems or high memory use**: try another level of the Terrain
-  Memory graphics setting
-- **Smearing or image corruption**: try another Upscaling or anti-aliasing
-  setting
+- **機体がこれまでとは異なる形で曲がったり、揺れたり、崩壊したりするようになります**：メインメニューの「析的ジョイント」設定を切り替えることで、新しい機体物理シミュレーションから、従来のパーツごとのジョイント方式に戻すことができます
+- **エンジン稼働時にフレームレートが低下する**:
+  プルームのクオリティ設定に「中」があり、ボリュメトリックのプルームから、より古い形式のプルームへと切り替えることが可能です
+- **地形に関する問題やメモリー使用量の多さ**: 「地形メモリー」グラフィック設定のレベルを変更してみてください
+- **にじみや画像の乱れ**: 別のアップスケーリング設定やアンチエイリアシング設定を試してみてください
 
-## Reporting a Bug
+## バグの報告
 
-Report bugs in the game from inside the game: press **Ctrl+B**, or **Escape**
-and then **Report Redux Bug**. The report attaches screenshots, logs and save
-files by itself, which is what the team needs to reproduce the problem.
+ゲーム内のバグは、ゲームプレイ中に報告できます。**Ctrl+B**キーを押すか、**Escape**キーを押して「バグを報告する」を選択してください。報告にはスクリーンショット、ログ、セーブファイルが自動的に添付されます。これらは、Redux開発チームがバグを再現するために必要な情報となります。
 
-For problems with the Updater, the settings tab has what you need:
+Updaterに関する問題については、設定タブに必要な項目が用意されています。
 
-- **Copy Diagnostic Info** copies a summary of your setup to the clipboard
-- **Open Logs Folder** opens the folder with the Updater's log files
-- **Verbose logging** makes the log more detailed. Turn it on, repeat the
-  problem, then send the log
+- **診断情報をコピー** を選択すると、セットアップの概要がクリップボードにコピーされます
+- **ログフォルダーを開く** は、アップデーターのログファイルが格納されているフォルダーを開きます
+- **詳細ログ** を有効にすると、ログの内容がより詳細になります。この設定を有効にした状態で問題が再現する操作を行い、そのログを送信してください
 
-The log files are named `launcher-<date>-<time>.log` and are kept here:
+ログファイルは `launcher-<日付>-<作成時間>.log` という名前で、以下の場所に保存されています。
 
-| System  | Folder                                         |
+| システム    | フォルダー                                          |
 | ------- | ---------------------------------------------- |
 | Windows | `%LOCALAPPDATA%\Ksp2Redux\logs`                |
 | macOS   | `~/Library/Application Support/Ksp2Redux/logs` |
 | Linux   | `~/.local/share/Ksp2Redux/logs`                |
 
-If you use the [command-line installer](/download/#command-line), these commands
-help:
+[コマンドラインインストーラー](/download/#command-line) を使用する場合、以下のコマンドが役立ちます：
 
 ```sh
-redux-launcher-cli doctor          # the paths, installs and feeds it can see
-redux-launcher-cli logs --tail 100 # the end of the newest log
-redux-launcher-cli kill            # stop a KSP2 that has hung
-redux-launcher-cli cache clear     # delete cached manifests and downloads
+redux-launcher-cli doctor              # 認識されているパス、インストール状況、およびフィードを確認する
+redux-launcher-cli logs --tail 100 # 最新のログの末尾を表示する
+redux-launcher-cli kill                     # 応答しなくなったKSP2を停止させる
+redux-launcher-cli cache clear     # キャッシュされたマニフェストやダウンロードデータを削除する
 ```
 
-## Where to Ask
+## どこで尋ねるか
 
-- The [KSP2 Redux Discord](https://discord.gg/ksp2redux) is where most support
-  happens
-- The [FAQ](/faq/) answers the usual first questions
+- [KSP2 Redux Discord](https://discord.gg/ksp2redux) は、サポートの大部分が行われている場所です
+- [よくある質問](/faq/) には、最初によくある質問への回答がまとめられています
