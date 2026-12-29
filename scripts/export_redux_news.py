@@ -1163,7 +1163,7 @@ POSTS: list[Post] = [
 
             Then later on in the CI/CD pipeline, I invoke docfx to build all the documentation, and push to a github repo (for ease of hosting it on our own domain).
 
-            You can see current documentation here: http://api.ksp2redux.org/
+            You can see current documentation here: https://ksp2redux.org/API-Documentation/
 
             This is for the develop branch so it wont accurately reflect whats in the beta, however once the next beta is out it will redirect for that beta.
             """

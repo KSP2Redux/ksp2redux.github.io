@@ -124,7 +124,7 @@ export default defineConfig({
 				},
 				{
 					...sidebarLabel('sidebar.apiReference'),
-					link: 'https://api.ksp2redux.org',
+					link: 'https://ksp2redux.org/API-Documentation/',
 				}
 			],
 			expressiveCode: {
