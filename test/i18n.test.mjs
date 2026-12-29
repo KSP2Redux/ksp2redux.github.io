@@ -84,7 +84,7 @@ test('English URLs never change, and external links are never prefixed', () => {
   assert.equal(localizePath('/', 'en'), '/')
   assert.equal(localizePath('/blog/', 'en', ['de']), '/blog/')
   assert.equal(localizePath('/blogging/', 'de'), '/de/blogging/')
-  assert.equal(localizePath('https://discord.gg/ksp2redux', 'de'), 'https://discord.gg/ksp2redux')
+  assert.equal(localizePath('https://discord.gg/uAAf7dHjn4', 'de'), 'https://discord.gg/uAAf7dHjn4')
   assert.equal(localizePath('mailto:contact@ksp2redux.org', 'de'), 'mailto:contact@ksp2redux.org')
   assert.equal(localizePath('#command-line', 'de'), '#command-line')
 })
