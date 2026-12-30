@@ -108,6 +108,7 @@
 	"download.channels.heading": "Stable oder Snapshot?",
 	"download.channels.intro": "Sowohl der Updater als auch die CLI bieten zwei Release-Kanäle. Du kannst in den Einstellungen zwischen ihnen wechseln.",
 	"download.channels.stable.title": "Stable",
+	"download.channels.stable.description": "Die getestete Version, derzeit {version}. Dies ist die Standardeinstellung und die richtige Wahl, wenn du einfach nur spielen möchtest.",
 	"download.channels.snapshots.title": "Snapshots (Beta-Kanal)",
 	"download.channels.snapshots.description": "Builds mit den neuesten Entwicklungen, die in den meisten Wochen veröffentlicht werden. Du erhältst neue Funktionen zuerst, musst aber auch mit Fehlern rechnen. Verwende Snapshots daher nicht mit deinen Hauptspielständen. Zu jedem Snapshot gibt es ein Änderungsprotokoll im {blogLink}Blog{/blogLink}.",
 	"download.before.heading": "Vor der Installation",
